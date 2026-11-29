@@ -6681,6 +6681,15 @@
       "isFullySupported": false
     },
     {
+      "id": "ma.autakimi.extension.id.Luvyaa",
+      "name": "Luvyaa",
+      "url": "https://luvyaa.org",
+      "icon": "autakimi-cache://local-icon/ma.autakimi.extension.id.Luvyaa.png",
+      "nsfw": true,
+      "language": "id",
+      "isFullySupported": false
+    },
+    {
       "id": "ma.autakimi.extension.id.aarlas",
       "name": "Aarlas",
       "url": "https://www.arlas.my.id",
@@ -7037,15 +7046,6 @@
       "url": "https://02.lumosgg.com",
       "icon": "autakimi-cache://local-icon/ma.autakimi.extension.id.lumoskomik.png",
       "nsfw": false,
-      "language": "id",
-      "isFullySupported": false
-    },
-    {
-      "id": "ma.autakimi.extension.id.Luvyaa",
-      "name": "Luvyaa",
-      "url": "https://luvyaa.org",
-      "icon": "autakimi-cache://local-icon/ma.autakimi.extension.id.Luvyaa.png",
-      "nsfw": true,
       "language": "id",
       "isFullySupported": false
     },
