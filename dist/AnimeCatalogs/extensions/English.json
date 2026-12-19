@@ -1,0 +1,19 @@
+[
+  {
+    "name": "AllAnime",
+    "pkg": "ma.autakimi.extension.en.allanime",
+    "lang": "en",
+    "type": "anime",
+    "version": "0.0.1",
+    "status": "supported",
+    "isFullySupported": true,
+    "baseClass": "Native",
+    "sources": [
+      {
+        "name": "AllAnime",
+        "id": "allanime-en",
+        "baseUrl": "https://allmanga.to"
+      }
+    ]
+  }
+]

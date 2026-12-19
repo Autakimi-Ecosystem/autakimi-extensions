@@ -17,6 +17,7 @@ import { MangaDexSource } from '../src/extensions/manga/all/mangadex/index'
 import { ShahiidAnimeSource } from '../src/extensions/anime/ar/shahiidanime/index'
 import { RistoAnimeSource } from '../src/extensions/anime/ar/ristoanime/index'
 import { WitAnimeSource } from '../src/extensions/anime/ar/witanime/index'
+import { AllAnimeSource } from '../src/extensions/anime/en/allanime/index'
 import { OKAnimeSource } from '../src/extensions/anime/ar/okanime/index'
 
 describe('Native Sources Integration Tests', () => {
@@ -88,6 +89,15 @@ describe('Native Sources Integration Tests', () => {
     expect(source.version).toBe('0.0.2')
     expect(source.baseUrl).toBe('https://witanime.site')
     expect(source.lang).toBe('ar')
+    expect(source.mediaType).toBe('anime')
+  })
+
+  it('AllAnimeSource - should initialize and have correct configuration', () => {
+    const source = new AllAnimeSource()
+    expect(source.id).toBe('ma.autakimi.extension.en.allanime')
+    expect(source.version).toBe('0.0.1')
+    expect(source.baseUrl).toBe('https://allmanga.to')
+    expect(source.lang).toBe('en')
     expect(source.mediaType).toBe('anime')
   })
 
