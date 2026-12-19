@@ -50,6 +50,16 @@
       "language": "ar",
       "status": "wip",
       "isFullySupported": false
+    },
+    {
+      "id": "ma.autakimi.extension.en.allanime",
+      "name": "AllAnime",
+      "url": "https://allmanga.to",
+      "icon": "autakimi-cache://local-icon/ma.autakimi.extension.en.allanime.png",
+      "nsfw": false,
+      "language": "en",
+      "status": "supported",
+      "isFullySupported": true
     }
   ]
 }
