@@ -1147,11 +1147,12 @@
     {
       "id": "ma.autakimi.extension.ar.azora",
       "name": "Azora",
-      "url": "https://azoramoon.com",
+      "url": "https://azorafly.com",
       "icon": "autakimi-cache://local-icon/ma.autakimi.extension.ar.azora.png",
       "nsfw": false,
       "language": "ar",
-      "isFullySupported": false
+      "status": "supported",
+      "isFullySupported": true
     },
     {
       "id": "ma.autakimi.extension.ar.comicverse",
@@ -1160,7 +1161,8 @@
       "icon": "autakimi-cache://local-icon/ma.autakimi.extension.ar.comicverse.png",
       "nsfw": false,
       "language": "ar",
-      "isFullySupported": false
+      "status": "supported",
+      "isFullySupported": true
     },
     {
       "id": "ma.autakimi.extension.ar.crowscans",
@@ -1241,16 +1243,18 @@
       "icon": "autakimi-cache://local-icon/ma.autakimi.extension.ar.lonertranslations.png",
       "nsfw": false,
       "language": "ar",
-      "isFullySupported": false
+      "status": "supported",
+      "isFullySupported": true
     },
     {
       "id": "ma.autakimi.extension.ar.manga3asq",
       "name": "3asq",
-      "url": "https://3asq.org",
+      "url": "https://3asq.online",
       "icon": "autakimi-cache://local-icon/ma.autakimi.extension.ar.manga3asq.png",
       "nsfw": false,
       "language": "ar",
-      "isFullySupported": false
+      "status": "supported",
+      "isFullySupported": true
     },
     {
       "id": "ma.autakimi.extension.ar.mangaailand",
@@ -1259,7 +1263,8 @@
       "icon": "autakimi-cache://local-icon/ma.autakimi.extension.ar.mangaailand.png",
       "nsfw": false,
       "language": "ar",
-      "isFullySupported": false
+      "status": "supported",
+      "isFullySupported": true
     },
     {
       "id": "ma.autakimi.extension.ar.mangahub",
@@ -1273,7 +1278,7 @@
     {
       "id": "ma.autakimi.extension.ar.mangalek",
       "name": "Mangalek",
-      "url": "https://lek-manga.net",
+      "url": "https://mangaleknet.com",
       "icon": "autakimi-cache://local-icon/ma.autakimi.extension.ar.mangalek.png",
       "nsfw": false,
       "language": "ar",
@@ -1319,7 +1324,7 @@
     {
       "id": "ma.autakimi.extension.ar.mangaspark",
       "name": "MangaSpark",
-      "url": "https://manga-spark.net",
+      "url": "https://sparkmanga.net",
       "icon": "autakimi-cache://local-icon/ma.autakimi.extension.ar.mangaspark.png",
       "nsfw": false,
       "language": "ar",
@@ -1328,7 +1333,7 @@
     {
       "id": "ma.autakimi.extension.ar.mangastarz",
       "name": "Manga Starz",
-      "url": "https://manga-starz.net",
+      "url": "https://starzmanga.org",
       "icon": "autakimi-cache://local-icon/ma.autakimi.extension.ar.mangastarz.png",
       "nsfw": false,
       "language": "ar",
@@ -1341,7 +1346,8 @@
       "icon": "autakimi-cache://local-icon/ma.autakimi.extension.ar.mangaswat.png",
       "nsfw": false,
       "language": "ar",
-      "isFullySupported": false
+      "status": "supported",
+      "isFullySupported": true
     },
     {
       "id": "ma.autakimi.extension.ar.mangatales",
@@ -1404,7 +1410,8 @@
       "icon": "autakimi-cache://local-icon/ma.autakimi.extension.ar.manhatok.png",
       "nsfw": false,
       "language": "ar",
-      "isFullySupported": false
+      "status": "supported",
+      "isFullySupported": true
     },
     {
       "id": "ma.autakimi.extension.ar.murim",
@@ -1431,7 +1438,8 @@
       "icon": "autakimi-cache://local-icon/ma.autakimi.extension.ar.onma.png",
       "nsfw": false,
       "language": "ar",
-      "isFullySupported": false
+      "status": "supported",
+      "isFullySupported": true
     },
     {
       "id": "ma.autakimi.extension.ar.orcamanga",
@@ -1458,7 +1466,8 @@
       "icon": "autakimi-cache://local-icon/ma.autakimi.extension.ar.rocksmanga.png",
       "nsfw": false,
       "language": "ar",
-      "isFullySupported": false
+      "status": "supported",
+      "isFullySupported": true
     },
     {
       "id": "ma.autakimi.extension.ar.scans4u",
@@ -1490,11 +1499,12 @@
     {
       "id": "ma.autakimi.extension.ar.teamx",
       "name": "Team X",
-      "url": "https://olympustaff.com",
+      "url": "https://fareeqx.com",
       "icon": "autakimi-cache://local-icon/ma.autakimi.extension.ar.teamx.png",
       "nsfw": false,
       "language": "ar",
-      "isFullySupported": false
+      "status": "supported",
+      "isFullySupported": true
     },
     {
       "id": "ma.autakimi.extension.ar.waveteamy",
@@ -1512,7 +1522,8 @@
       "icon": "autakimi-cache://local-icon/ma.autakimi.extension.ar.xsanomanga.png",
       "nsfw": false,
       "language": "ar",
-      "isFullySupported": false
+      "status": "supported",
+      "isFullySupported": true
     },
     {
       "id": "ma.autakimi.extension.ar.yokai",
@@ -1521,7 +1532,8 @@
       "icon": "autakimi-cache://local-icon/ma.autakimi.extension.ar.yokai.png",
       "nsfw": false,
       "language": "ar",
-      "isFullySupported": false
+      "status": "supported",
+      "isFullySupported": true
     },
     {
       "id": "ma.autakimi.extension.ar.yonabar",
@@ -6681,15 +6693,6 @@
       "isFullySupported": false
     },
     {
-      "id": "ma.autakimi.extension.id.Luvyaa",
-      "name": "Luvyaa",
-      "url": "https://luvyaa.org",
-      "icon": "autakimi-cache://local-icon/ma.autakimi.extension.id.Luvyaa.png",
-      "nsfw": true,
-      "language": "id",
-      "isFullySupported": false
-    },
-    {
       "id": "ma.autakimi.extension.id.aarlas",
       "name": "Aarlas",
       "url": "https://www.arlas.my.id",
@@ -7046,6 +7049,15 @@
       "url": "https://02.lumosgg.com",
       "icon": "autakimi-cache://local-icon/ma.autakimi.extension.id.lumoskomik.png",
       "nsfw": false,
+      "language": "id",
+      "isFullySupported": false
+    },
+    {
+      "id": "ma.autakimi.extension.id.Luvyaa",
+      "name": "Luvyaa",
+      "url": "https://luvyaa.org",
+      "icon": "autakimi-cache://local-icon/ma.autakimi.extension.id.Luvyaa.png",
+      "nsfw": true,
       "language": "id",
       "isFullySupported": false
     },

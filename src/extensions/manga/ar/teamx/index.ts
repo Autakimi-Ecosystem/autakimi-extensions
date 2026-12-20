@@ -7,8 +7,8 @@ export class TeamX extends MadaraSource {
     super(
       'ma.autakimi.extension.ar.teamx',
       'Team X',
-      '0.0.1',
-      'https://olympustaff.com',
+      '0.0.2',
+      'https://fareeqx.com',
       'ar',
       'ma.autakimi.extension.ar.teamx',
       false
@@ -214,18 +214,20 @@ export class TeamX extends MadaraSource {
 }
 
 export const config = {
-  "name": "Team X",
-  "pkg": "ma.autakimi.extension.ar.teamx",
-  "lang": "ar",
-  "version": "0.0.1",
-  "nsfw": 0,
-  "sources": [
+  name: 'Team X',
+  pkg: 'ma.autakimi.extension.ar.teamx',
+  lang: 'ar',
+  version: '0.0.2',
+  status: 'supported',
+  isFullySupported: true,
+  nsfw: 0,
+  sources: [
     {
-      "name": "Team X",
-      "lang": "ar",
-      "id": "4110737012647435874",
-      "baseUrl": "https://olympustaff.com"
+      name: 'Team X',
+      lang: 'ar',
+      id: '4110737012647435874',
+      baseUrl: 'https://fareeqx.com'
     }
   ],
-  "baseClass": "Native"
-};
+  baseClass: 'Native'
+}
