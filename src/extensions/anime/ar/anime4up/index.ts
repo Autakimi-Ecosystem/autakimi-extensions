@@ -10,7 +10,7 @@ export class Anime4UpSource extends AnimeSource {
     super(
       'ma.autakimi.extension.ar.anime4up',
       'Anime4Up',
-      '0.0.2',
+      '0.0.3',
       'https://anime4up.quest',
       'ar',
       'ma.autakimi.extension.ar.anime4up',
@@ -34,9 +34,6 @@ export class Anime4UpSource extends AnimeSource {
   }
 
   async fetchLatest(page: number): Promise<MangaPage> {
-    if (page === 1) {
-      return this._parseAnimeList(`${this.baseUrl}/`)
-    }
     return this._parseAnimeList(`${this.baseUrl}/search?sort=latest&page=${page}`)
   }
 
@@ -343,8 +340,8 @@ export const config = {
   pkg: 'ma.autakimi.extension.ar.anime4up',
   lang: 'ar',
   type: 'anime',
-  version: '0.0.2',
-  status: 'partial',
+  version: '0.0.3',
+  status: 'supported',
   baseClass: 'Native',
   sources: [{ name: 'Anime4Up', id: 'anime4up', baseUrl: 'https://anime4up.quest' }]
 }

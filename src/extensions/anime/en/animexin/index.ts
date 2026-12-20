@@ -5,7 +5,7 @@ export class AnimeXinSource extends AnimeStreamSource {
     super(
       'ma.autakimi.extension.en.animexin',
       'AnimeXin',
-      '0.0.1',
+      '0.0.2',
       'https://animexin.dev',
       'en',
       'ma.autakimi.extension.en.animexin',
@@ -18,7 +18,7 @@ export const config = {
   name: 'AnimeXin',
   pkg: 'ma.autakimi.extension.en.animexin',
   lang: 'en',
-  version: '0.0.1',
+  version: '0.0.2',
   status: 'supported',
   nsfw: 0,
   mediaType: 'anime',
