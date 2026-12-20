@@ -4,8 +4,8 @@
     "pkg": "ma.autakimi.extension.ar.anime4up",
     "lang": "ar",
     "type": "anime",
-    "version": "0.0.2",
-    "status": "partial",
+    "version": "0.0.3",
+    "status": "supported",
     "baseClass": "Native",
     "sources": [
       {
@@ -14,7 +14,7 @@
         "baseUrl": "https://anime4up.quest"
       }
     ],
-    "isFullySupported": false
+    "isFullySupported": true
   },
   {
     "name": "OKAnime",

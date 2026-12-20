@@ -5,7 +5,7 @@ export class LuciferDonghuaSource extends AnimeStreamSource {
     super(
       'ma.autakimi.extension.en.luciferdonghua',
       'LuciferDonghua',
-      '0.0.1',
+      '0.0.2',
       'https://luciferdonghua.in',
       'en',
       'ma.autakimi.extension.en.luciferdonghua',
@@ -18,7 +18,7 @@ export const config = {
   name: 'LuciferDonghua',
   pkg: 'ma.autakimi.extension.en.luciferdonghua',
   lang: 'en',
-  version: '0.0.1',
+  version: '0.0.2',
   status: 'supported',
   nsfw: 0,
   mediaType: 'anime',

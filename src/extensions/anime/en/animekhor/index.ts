@@ -5,7 +5,7 @@ export class AnimeKhorSource extends AnimeStreamSource {
     super(
       'ma.autakimi.extension.en.animekhor',
       'AnimeKhor',
-      '0.0.1',
+      '0.0.2',
       'https://animekhor.org',
       'en',
       'ma.autakimi.extension.en.animekhor',
@@ -18,7 +18,7 @@ export const config = {
   name: 'AnimeKhor',
   pkg: 'ma.autakimi.extension.en.animekhor',
   lang: 'en',
-  version: '0.0.1',
+  version: '0.0.2',
   status: 'supported',
   nsfw: 0,
   mediaType: 'anime',
