@@ -9,7 +9,7 @@ export class MangaTek extends MadaraSource {
     super(
       'ma.autakimi.extension.ar.mangatek',
       'MangaTek',
-      '0.0.1',
+      '0.0.2',
       'https://mangatek.com',
       'ar',
       'ma.autakimi.extension.ar.mangatek',
@@ -19,17 +19,68 @@ export class MangaTek extends MadaraSource {
 
   async fetchPopular(page: number): Promise<MangaPage> {
     const url = `${this.apiUrl}/manga?sort=views&limit=20&page=${page}`
-    return this.parseApiMangaList(url)
+    const apiRes = await this.parseApiMangaList(url)
+    if (apiRes.manga.length > 0) return apiRes
+    return this.parseHtmlListFallback(
+      page === 1
+        ? `${this.baseUrl}/manga?sort=views`
+        : `${this.baseUrl}/manga?sort=views&page=${page}`
+    )
   }
 
   async fetchLatest(page: number): Promise<MangaPage> {
     const url = `${this.apiUrl}/manga?sort=latest&limit=20&page=${page}`
-    return this.parseApiMangaList(url)
+    const apiRes = await this.parseApiMangaList(url)
+    if (apiRes.manga.length > 0) return apiRes
+    return this.parseHtmlListFallback(
+      page === 1
+        ? `${this.baseUrl}/manga?sort=latest`
+        : `${this.baseUrl}/manga?sort=latest&page=${page}`
+    )
   }
 
   async searchManga(query: string, page: number): Promise<MangaPage> {
     const url = `${this.apiUrl}/manga?search=${encodeURIComponent(query)}&limit=20&page=${page}`
-    return this.parseApiMangaList(url)
+    const apiRes = await this.parseApiMangaList(url)
+    if (apiRes.manga.length > 0) return apiRes
+    return this.parseHtmlListFallback(
+      `${this.baseUrl}/manga?search=${encodeURIComponent(query)}&page=${page}`
+    )
+  }
+
+  private async parseHtmlListFallback(url: string): Promise<MangaPage> {
+    const html = await this.fetchHtml(url, { silent: true })
+    if (!html) return { manga: [], hasNextPage: false }
+
+    const $ = cheerio.load(html)
+    const manga: Manga[] = []
+    const seen = new Set<string>()
+
+    $('a[href*="/manga/"]').each((_, el) => {
+      const a = $(el)
+      const href = (a.attr('href') || '').trim()
+      if (!href || href.includes('/reader/')) return
+      const fullUrl = href.startsWith('http') ? href : new URL(href, this.baseUrl).toString()
+      if (seen.has(fullUrl)) return
+      const title =
+        a.find('h2, h3, h4, .title').first().text().trim() ||
+        a.attr('title')?.trim() ||
+        a.find('img').attr('alt')?.trim() ||
+        ''
+      if (!title || title.length < 2) return
+      const img = a.find('img').first()
+      const coverUrl = img.attr('data-src') || img.attr('src') || ''
+      seen.add(fullUrl)
+      manga.push({
+        id: fullUrl,
+        title,
+        coverUrl,
+        url: fullUrl,
+        status: 'Ongoing'
+      })
+    })
+
+    return { manga, hasNextPage: manga.length >= 20 }
   }
 
   private async parseApiMangaList(url: string): Promise<MangaPage> {
@@ -208,7 +259,8 @@ export const config = {
   name: 'MangaTek',
   pkg: 'ma.autakimi.extension.ar.mangatek',
   lang: 'ar',
-  version: '0.0.1',
+  version: '0.0.2',
+  status: 'partial',
   nsfw: 0,
   baseClass: 'Native',
   sources: [

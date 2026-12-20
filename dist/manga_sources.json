@@ -1369,6 +1369,7 @@
       "icon": "autakimi-cache://local-icon/ma.autakimi.extension.ar.mangatek.png",
       "nsfw": false,
       "language": "ar",
+      "status": "partial",
       "isFullySupported": false
     },
     {
