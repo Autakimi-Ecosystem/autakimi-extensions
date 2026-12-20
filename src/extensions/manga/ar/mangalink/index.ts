@@ -6,7 +6,7 @@ export class MangaLink extends MadaraSource {
     super(
       'ma.autakimi.extension.ar.mangalink',
       'Mangalink',
-      '0.0.4',
+      '0.0.5',
       'https://link-manga.net',
       'ar',
       'ma.autakimi.extension.ar.mangalink',
@@ -14,42 +14,53 @@ export class MangaLink extends MadaraSource {
     )
   }
 
-  async fetchPopular(page: number): Promise<MangaPage> {
-    if (page === 1) {
-      const sorted = await this.parseMangaList(`${this.baseUrl}/?m_orderby=views`, { silent: true })
-      if (sorted.manga.length > 0) return { ...sorted, hasNextPage: true }
-      const res = await this.parseMangaList(this.baseUrl, { silent: true })
-      if (res.manga.length > 0) return { ...res, hasNextPage: true }
-    } else {
-      for (const url of [
-        `${this.baseUrl}/page/${page}/?m_orderby=views`,
-        `${this.baseUrl}/page/${page}/`
-      ]) {
-        const res = await this.parseMangaList(url, { page, silent: true })
-        if (res.manga.length > 0) return { ...res, hasNextPage: true }
-      }
+  getFeedTabs(): Array<{ id: string; label: string }> {
+    return [
+      { id: 'popular', label: 'Popular' },
+      { id: 'trending', label: 'Trending' },
+      { id: 'latest', label: 'Latest' },
+      { id: 'new-manga', label: 'New' }
+    ]
+  }
+
+  async fetchFeed(feedId: string, page: number): Promise<MangaPage> {
+    if (feedId === 'popular' || feedId === 'views') return this.fetchPopular(page)
+    if (feedId === 'trending') return this.fetchMangaListByOrder('trending', page)
+    if (feedId === 'latest') return this.fetchLatest(page)
+    if (feedId === 'new-manga' || feedId === 'new') {
+      return this.fetchMangaListByOrder('new-manga', page)
     }
-    return super.fetchPopular(page)
+    return this.fetchPopular(page)
+  }
+
+  async fetchPopular(page: number): Promise<MangaPage> {
+    return this.fetchMangaListByOrder('views', page)
   }
 
   async fetchLatest(page: number): Promise<MangaPage> {
-    if (page === 1) {
-      const sorted = await this.parseMangaList(`${this.baseUrl}/?m_orderby=latest`, {
-        silent: true
-      })
-      if (sorted.manga.length > 0) return { ...sorted, hasNextPage: true }
-      const res = await this.parseMangaList(this.baseUrl, { silent: true })
+    return this.fetchMangaListByOrder('latest', page)
+  }
+
+  private async fetchMangaListByOrder(orderby: string, page: number): Promise<MangaPage> {
+    const candidates =
+      page === 1
+        ? [
+            `${this.baseUrl}/manga/?m_orderby=${orderby}`,
+            `${this.baseUrl}/?m_orderby=${orderby}`,
+            this.baseUrl
+          ]
+        : [
+            `${this.baseUrl}/manga/page/${page}/?m_orderby=${orderby}`,
+            `${this.baseUrl}/page/${page}/?m_orderby=${orderby}`,
+            `${this.baseUrl}/page/${page}/`
+          ]
+
+    for (const url of candidates) {
+      const res = await this.parseMangaList(url, { page, silent: true })
       if (res.manga.length > 0) return { ...res, hasNextPage: true }
-    } else {
-      for (const url of [
-        `${this.baseUrl}/page/${page}/?m_orderby=latest`,
-        `${this.baseUrl}/page/${page}/`
-      ]) {
-        const res = await this.parseMangaList(url, { page, silent: true })
-        if (res.manga.length > 0) return { ...res, hasNextPage: true }
-      }
     }
-    return super.fetchLatest(page)
+
+    return orderby === 'latest' ? super.fetchLatest(page) : super.fetchPopular(page)
   }
 }
 
@@ -57,7 +68,7 @@ export const config = {
   name: 'Mangalink',
   pkg: 'ma.autakimi.extension.ar.mangalink',
   lang: 'ar',
-  version: '0.0.4',
+  version: '0.0.5',
   status: 'partial',
   nsfw: 0,
   baseClass: 'Native',

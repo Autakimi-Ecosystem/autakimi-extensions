@@ -7,7 +7,7 @@ export class MangaLek extends MadaraSource {
     super(
       'ma.autakimi.extension.ar.mangalek',
       'Manga Lek',
-      '0.0.4',
+      '0.0.5',
       'https://mangaleknet.com', // Updated to latest working mirror
       'ar',
       'ma.autakimi.extension.ar.mangalek',
@@ -15,37 +15,61 @@ export class MangaLek extends MadaraSource {
     )
   }
 
-  // MangaLek blocks /manga/ and /series/ with 403, so query root with m_orderby first
-  async fetchPopular(page: number): Promise<MangaPage> {
-    if (page === 1) {
-      const sorted = await this.parseMangaList(`${this.baseUrl}/?m_orderby=views`, { silent: true })
-      if (sorted.manga.length > 0) {
-        return { ...sorted, hasNextPage: true }
-      }
-      const res = await this.parseMangaList(this.baseUrl, { silent: true })
-      if (res.manga.length > 0) {
-        return { ...res, hasNextPage: true }
-      }
+  getFeedTabs(): Array<{ id: string; label: string }> {
+    return [
+      { id: 'popular', label: 'Popular' },
+      { id: 'trending', label: 'Trending' },
+      { id: 'latest', label: 'Latest' },
+      { id: 'new-manga', label: 'New' }
+    ]
+  }
+
+  async fetchFeed(feedId: string, page: number): Promise<MangaPage> {
+    if (feedId === 'popular' || feedId === 'views') return this.fetchPopular(page)
+    if (feedId === 'trending') return this.fetchMangaListByOrder('trending', page)
+    if (feedId === 'latest') return this.fetchLatest(page)
+    if (feedId === 'new-manga' || feedId === 'new') {
+      return this.fetchMangaListByOrder('new-manga', page)
     }
-    // Fallback to AJAX for page 2+ as /manga/page/2/ is blocked
-    return this.fetchAjaxPagination(page, { m_orderby: 'views' })
+    return this.fetchPopular(page)
+  }
+
+  async fetchPopular(page: number): Promise<MangaPage> {
+    return this.fetchMangaListByOrder('views', page)
   }
 
   async fetchLatest(page: number): Promise<MangaPage> {
-    if (page === 1) {
-      const sorted = await this.parseMangaList(`${this.baseUrl}/?m_orderby=latest`, {
-        silent: true
-      })
-      if (sorted.manga.length > 0) {
-        return { ...sorted, hasNextPage: true }
-      }
-      const res = await this.parseMangaList(this.baseUrl, { silent: true })
-      if (res.manga.length > 0) {
-        return { ...res, hasNextPage: true }
-      }
+    return this.fetchMangaListByOrder('latest', page)
+  }
+
+  private async fetchMangaListByOrder(orderby: string, page: number): Promise<MangaPage> {
+    const candidates =
+      page === 1
+        ? [
+            `${this.baseUrl}/manga/?m_orderby=${orderby}`,
+            `${this.baseUrl}/?m_orderby=${orderby}`,
+            this.baseUrl
+          ]
+        : [
+            `${this.baseUrl}/manga/page/${page}/?m_orderby=${orderby}`,
+            `${this.baseUrl}/page/${page}/?m_orderby=${orderby}`,
+            `${this.baseUrl}/page/${page}/`,
+            `${this.baseUrl}/?m_orderby=${orderby}&page=${page}`
+          ]
+
+    for (const url of candidates) {
+      try {
+        const res = await this.parseMangaList(url, { page, silent: true })
+        if (res.manga && res.manga.length > 0) {
+          return { ...res, hasNextPage: true }
+        }
+      } catch {}
     }
-    // Fallback to AJAX for page 2+ as /manga/page/2/ is blocked
-    return this.fetchAjaxPagination(page, { m_orderby: 'latest' })
+
+    if (page > 1) {
+      return this.fetchAjaxPagination(page, { m_orderby: orderby })
+    }
+    return { manga: [], hasNextPage: false }
   }
 
   private async fetchAjaxPagination(
@@ -158,7 +182,7 @@ export const config = {
   name: 'Mangalek',
   pkg: 'ma.autakimi.extension.ar.mangalek',
   lang: 'ar',
-  version: '0.0.4',
+  version: '0.0.5',
   status: 'partial',
   nsfw: 0,
   sources: [
