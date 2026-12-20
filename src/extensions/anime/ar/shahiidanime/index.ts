@@ -546,7 +546,6 @@ export const config = {
   type: 'anime',
   version: '0.0.6',
   status: 'supported',
-  isFullySupported: true,
   baseClass: 'Native',
   sources: [{ name: 'Shahiid Anime', id: '67890', baseUrl: 'https://shahiid-anime.net' }]
 }

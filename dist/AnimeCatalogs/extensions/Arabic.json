@@ -5,8 +5,7 @@
     "lang": "ar",
     "type": "anime",
     "version": "0.0.2",
-    "status": "supported",
-    "isFullySupported": true,
+    "status": "partial",
     "baseClass": "Native",
     "sources": [
       {
@@ -14,7 +13,8 @@
         "id": "anime4up",
         "baseUrl": "https://anime4up.quest"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "OKAnime",
@@ -23,7 +23,6 @@
     "type": "anime",
     "version": "0.0.1",
     "status": "supported",
-    "isFullySupported": true,
     "baseClass": "Native",
     "sources": [
       {
@@ -31,7 +30,8 @@
         "id": "okanime",
         "baseUrl": "https://ww3.okanime.xyz"
       }
-    ]
+    ],
+    "isFullySupported": true
   },
   {
     "name": "RistoAnime",
@@ -40,7 +40,6 @@
     "type": "anime",
     "version": "0.0.6",
     "status": "supported",
-    "isFullySupported": true,
     "baseClass": "Native",
     "sources": [
       {
@@ -48,7 +47,8 @@
         "id": "12345",
         "baseUrl": "https://ristoanime.cc"
       }
-    ]
+    ],
+    "isFullySupported": true
   },
   {
     "name": "ShahiidAnime",
@@ -57,7 +57,6 @@
     "type": "anime",
     "version": "0.0.6",
     "status": "supported",
-    "isFullySupported": true,
     "baseClass": "Native",
     "sources": [
       {
@@ -65,7 +64,8 @@
         "id": "67890",
         "baseUrl": "https://shahiid-anime.net"
       }
-    ]
+    ],
+    "isFullySupported": true
   },
   {
     "name": "WitAnime",
@@ -74,7 +74,6 @@
     "type": "anime",
     "version": "0.0.2",
     "status": "wip",
-    "isFullySupported": false,
     "baseClass": "Native",
     "sources": [
       {
@@ -82,6 +81,7 @@
         "id": "witanime",
         "baseUrl": "https://witanime.site"
       }
-    ]
+    ],
+    "isFullySupported": false
   }
 ]

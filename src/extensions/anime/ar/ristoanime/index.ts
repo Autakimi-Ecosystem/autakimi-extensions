@@ -561,7 +561,6 @@ export const config = {
   type: 'anime',
   version: '0.0.6',
   status: 'supported',
-  isFullySupported: true,
   baseClass: 'Native',
   sources: [{ name: 'RistoAnime', id: '12345', baseUrl: 'https://ristoanime.cc' }]
 }

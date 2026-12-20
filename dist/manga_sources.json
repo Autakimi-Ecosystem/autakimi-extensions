@@ -1282,6 +1282,7 @@
       "icon": "autakimi-cache://local-icon/ma.autakimi.extension.ar.mangalek.png",
       "nsfw": false,
       "language": "ar",
+      "status": "partial",
       "isFullySupported": false
     },
     {
@@ -1291,6 +1292,7 @@
       "icon": "autakimi-cache://local-icon/ma.autakimi.extension.ar.mangalink.png",
       "nsfw": false,
       "language": "ar",
+      "status": "partial",
       "isFullySupported": false
     },
     {
@@ -1318,8 +1320,8 @@
       "icon": "autakimi-cache://local-icon/ma.autakimi.extension.ar.mangasid.png",
       "nsfw": false,
       "language": "ar",
-      "status": "supported",
-      "isFullySupported": true
+      "status": "partial",
+      "isFullySupported": false
     },
     {
       "id": "ma.autakimi.extension.ar.mangaspark",
@@ -1328,6 +1330,7 @@
       "icon": "autakimi-cache://local-icon/ma.autakimi.extension.ar.mangaspark.png",
       "nsfw": false,
       "language": "ar",
+      "status": "partial",
       "isFullySupported": false
     },
     {
@@ -1337,6 +1340,7 @@
       "icon": "autakimi-cache://local-icon/ma.autakimi.extension.ar.mangastarz.png",
       "nsfw": false,
       "language": "ar",
+      "status": "partial",
       "isFullySupported": false
     },
     {

@@ -20,7 +20,6 @@ export const config = {
   lang: 'en',
   version: '0.0.1',
   status: 'supported',
-  isFullySupported: true,
   nsfw: 0,
   mediaType: 'anime',
   baseClass: 'Native',

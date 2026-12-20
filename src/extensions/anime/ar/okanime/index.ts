@@ -135,7 +135,7 @@ export class OKAnimeSource extends AnimeSource {
           title,
           coverUrl: img.startsWith('/') ? `${this.baseUrl}${img}` : img,
           url: animeUrl,
-          status: 'TV',
+          status: 'broken',
           author: '',
           artist: '',
           description: '',
@@ -384,7 +384,6 @@ export const config = {
   type: 'anime',
   version: '0.0.1',
   status: 'supported',
-  isFullySupported: true,
   baseClass: 'Native',
   sources: [{ name: 'OKAnime', id: 'okanime', baseUrl: 'https://ww3.okanime.xyz' }]
 }
