@@ -12,7 +12,8 @@
         "id": "3974404971892520732",
         "baseUrl": "https://manga.fansubs.cat"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Hentai.cat",
@@ -27,6 +28,7 @@
         "id": "7575385310756416449",
         "baseUrl": "https://manga.hentai.cat"
       }
-    ]
+    ],
+    "isFullySupported": false
   }
 ]

@@ -12,7 +12,8 @@
         "id": "7080800841003944426",
         "baseUrl": "https://blacktoon.me"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Naver Comic",
@@ -39,7 +40,8 @@
         "id": "4487676425355815867",
         "baseUrl": "https://comic.naver.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "NewToki / ManaToki",
@@ -60,7 +62,8 @@
         "id": "1977818283770282459",
         "baseUrl": "https://newtoki469.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "RawDEX",
@@ -75,7 +78,8 @@
         "id": "7981220701421282731",
         "baseUrl": "https://rawdex.net"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "11toon",
@@ -90,7 +94,8 @@
         "id": "8796296375202334266",
         "baseUrl": "https://www.11toon.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Toonkor",
@@ -105,7 +110,8 @@
         "id": "6596496791271983268",
         "baseUrl": "https://tkor.dog"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Wolf.com",
@@ -132,6 +138,7 @@
         "id": "4225505094399546613",
         "baseUrl": "https://wfwf448.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   }
 ]

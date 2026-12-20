@@ -12,7 +12,8 @@
         "id": "6537411878674780825",
         "baseUrl": "https://www.darpou.com/"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Baka Manhua",
@@ -27,7 +28,8 @@
         "id": "3712194609356981776",
         "baseUrl": "https://bakamh.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Baozi Manhua",
@@ -42,7 +44,8 @@
         "id": "5724751873601868259",
         "baseUrl": "https://cn.baozimh.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "GoDa",
@@ -57,7 +60,8 @@
         "id": "774030471139699415",
         "baseUrl": "https://baozimh.org#, https://godamh.com#, https://m.baozimh.one#, https://bzmh.org#, https://g-mh.org#, https://m.g-mh.org"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "BH3",
@@ -72,7 +76,8 @@
         "id": "5943234929466346733",
         "baseUrl": "https://comic.bh3.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "BiliManga",
@@ -87,7 +92,8 @@
         "id": "7289707411592168382",
         "baseUrl": "https://www.bilimanga.net"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "BoyLove",
@@ -102,7 +108,8 @@
         "id": "1471112097704477289",
         "baseUrl": "https://boylove1.mobi"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Cartoon18",
@@ -117,7 +124,8 @@
         "id": "28664779574072063",
         "baseUrl": "https://www.cartoon18.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Comicabc",
@@ -132,7 +140,8 @@
         "id": "8110122805257580230",
         "baseUrl": "https://www.8comic.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Dm5",
@@ -147,7 +156,8 @@
         "id": "293789630396851172",
         "baseUrl": "https://www.dm5.cn"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Dumanwu",
@@ -162,7 +172,8 @@
         "id": "7167507050606280098",
         "baseUrl": "https://m.dumanwu1.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "18Manhua",
@@ -177,7 +188,8 @@
         "id": "5706270060628375954",
         "baseUrl": "https://18mh.org"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Hanime1",
@@ -192,7 +204,8 @@
         "id": "2853734405579058222",
         "baseUrl": "https://hanime1.me"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "HANMAN18",
@@ -207,7 +220,8 @@
         "id": "5092568988625041973",
         "baseUrl": "https://hanman18.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Happymh",
@@ -222,7 +236,8 @@
         "id": "6523822705383645833",
         "baseUrl": "https://m.happymh.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Jinman Tiantang",
@@ -237,7 +252,8 @@
         "id": "6286738698187452081",
         "baseUrl": "https://18comic.vip"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "92Manhua",
@@ -252,7 +268,8 @@
         "id": "1520913911854846698",
         "baseUrl": "http://www.92mh.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Komiic",
@@ -267,7 +284,8 @@
         "id": "792932060924485302",
         "baseUrl": "https://komiic.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Mangabz",
@@ -282,7 +300,8 @@
         "id": "5234610795363016972",
         "baseUrl": "https://mangabz.com#, https://xmanhua.com#, https://yymanhua.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "YKMH",
@@ -297,7 +316,8 @@
         "id": "1637952806167036168",
         "baseUrl": "https://www.ykmh.net"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "ManHuaGui",
@@ -312,7 +332,8 @@
         "id": "7057750772596492765",
         "baseUrl": "https://www.manhuagui.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Manhuaren",
@@ -327,7 +348,8 @@
         "id": "3616827811449702173",
         "baseUrl": "http://mangaapi.manhuaren.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Manhuawu",
@@ -342,7 +364,8 @@
         "id": "3279300917142951720",
         "baseUrl": "https://www.mhua5.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Manwa",
@@ -357,7 +380,8 @@
         "id": "1795888684783606321",
         "baseUrl": "https://manwa.me"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "MH1234",
@@ -372,7 +396,8 @@
         "id": "7895725080195720063",
         "baseUrl": "https://m.wmh1234.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Miaoqu Manhua",
@@ -387,7 +412,8 @@
         "id": "116946528518438525",
         "baseUrl": "https://www.miaoqumh.org"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "MyComic",
@@ -402,7 +428,8 @@
         "id": "9119537447562549661",
         "baseUrl": "https://mycomic.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "NoyAcg",
@@ -417,7 +444,8 @@
         "id": "7893367692443604037",
         "baseUrl": "https://beta.noyteam.online"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Picacomic",
@@ -432,7 +460,8 @@
         "id": "5768337869316468367",
         "baseUrl": "https://picaapi.picacomic.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Roumanwu",
@@ -447,7 +476,8 @@
         "id": "3647420805839021718",
         "baseUrl": "https://roum22.xyz"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Rumanhua",
@@ -462,7 +492,8 @@
         "id": "392262758488714109",
         "baseUrl": "https://m.rumanhua2.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "6Manhua",
@@ -477,7 +508,8 @@
         "id": "5183325399429659419",
         "baseUrl": "https://www.liumanhua.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Terra Historicus",
@@ -492,7 +524,8 @@
         "id": "4585134706567717130",
         "baseUrl": "https://comic.hypergryph.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Tongli",
@@ -507,7 +540,8 @@
         "id": "5530823947742715441",
         "baseUrl": "https://ebook.tongli.com.tw"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Toptoon.net",
@@ -522,7 +556,8 @@
         "id": "1680248666203661128",
         "baseUrl": "https://www.toptoon.net"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "vomic",
@@ -537,7 +572,8 @@
         "id": "3329849726908639188",
         "baseUrl": "http://www.vomicmh.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "WNACG",
@@ -552,7 +588,8 @@
         "id": "6551136894818591762",
         "baseUrl": "https://www.wn05.ru#, https://www.wn04.ru#, https://www.wnacg05.cc"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Yidan Girl",
@@ -567,7 +604,8 @@
         "id": "2417676426413230210",
         "baseUrl": "https://yidan1.club"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Zaimanhua",
@@ -582,7 +620,8 @@
         "id": "524579092615598717",
         "baseUrl": "https://manhua.zaimanhua.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Zazhimi",
@@ -597,7 +636,8 @@
         "id": "6466445276541048432",
         "baseUrl": "https://www.zazhimi.net"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Zerobyw",
@@ -612,6 +652,7 @@
         "id": "8743284448117690086",
         "baseUrl": "http://www.zerobywai.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   }
 ]

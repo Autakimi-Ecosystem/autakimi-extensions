@@ -163,9 +163,9 @@ export abstract class AnimeSource implements ISourceAdapter {
         const html = await this.fetchHtml(cleanEmbedUrl, { headers: refHeader })
         if (html) {
           const mp4Match =
-            html.match(/player\.src\(['"]([^'"]+)['"]\)/) ||
-            html.match(/src:\s*['"]([^'"]+\.mp4[^'"]*)['"]/) ||
-            html.match(/(https?:\/\/[^"'\s]+\.mp4[^"'\s]*)/)
+            html.match(/player\.src\(\s*['"]([^'"]+\.mp4(?:\?[^'"]*)?)['"]\s*\)/i) ||
+            html.match(/src\s*:\s*['"](https?:\/\/[^'"]+\.mp4(?:\?[^'"]*)?)['"]/i) ||
+            html.match(/(https?:\/\/[^"'\s]+\.mp4(?:\?[^"'\s]*)?)(?=["'\s<>)]|$)/i)
           if (mp4Match) {
             return {
               url: mp4Match[1],
@@ -182,8 +182,9 @@ export abstract class AnimeSource implements ISourceAdapter {
         const html = await this.fetchHtml(cleanUrl, { headers: refHeader })
         if (html) {
           const mp4Match =
-            html.match(/(https?:\/\/videos\d*\.sendvid\.com\/[^"'\s]+\.mp4[^"'\s]*)/) ||
-            html.match(/(https?:\/\/[^"'\s]+\.mp4[^"'\s]*)/)
+            html.match(
+              /(https?:\/\/videos\d*\.sendvid\.com\/[^"'\s]+\.mp4(?:\?[^"'\s]*)?)(?=["'\s<>)]|$)/i
+            ) || html.match(/(https?:\/\/[^"'\s]+\.mp4(?:\?[^"'\s]*)?)(?=["'\s<>)]|$)/i)
           if (mp4Match) {
             return { url: mp4Match[1], type: 'mp4' }
           }

@@ -12,7 +12,8 @@
         "id": "5104384223103778991",
         "baseUrl": "https://anime-sama.pw"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "AralosBD",
@@ -27,7 +28,8 @@
         "id": "7086384324753337104",
         "baseUrl": "https://aralosbd.fr"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Astral-Manga",
@@ -42,7 +44,8 @@
         "id": "8815089098147858609",
         "baseUrl": "https://astral-manga.fr"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Harmony-Scan",
@@ -57,7 +60,8 @@
         "id": "3121632933690925888",
         "baseUrl": "https://harmony-scan.fr"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "BigSolo",
@@ -72,7 +76,8 @@
         "id": "4410528266393104437",
         "baseUrl": "https://bigsolo.org"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Blue Solo",
@@ -87,7 +92,8 @@
         "id": "2095949455655924623",
         "baseUrl": "https://bluesolo.org"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "ChaosTrad",
@@ -102,7 +108,8 @@
         "id": "7263540291758019148",
         "baseUrl": "https://chaostrad.fr"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Dassou Scan",
@@ -117,7 +124,8 @@
         "id": "4208001786388644499",
         "baseUrl": "https://dassouscan.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Epsilon Scan",
@@ -132,7 +140,8 @@
         "id": "2577248042661857530",
         "baseUrl": "https://epsilonscan.to"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "FMTEAM",
@@ -147,7 +156,8 @@
         "id": "7699632518084274667",
         "baseUrl": "https://fmteam.fr"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "FuryoSquad",
@@ -162,7 +172,8 @@
         "id": "267710359229814456",
         "baseUrl": "https://www.furyosociety.com/"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Hentai Origines",
@@ -177,7 +188,8 @@
         "id": "3875672872924535086",
         "baseUrl": "https://hentai-origines.fr"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Hentai-Scantrad",
@@ -192,7 +204,8 @@
         "id": "6747208512135394944",
         "baseUrl": "https://hentai.scantrad-vf.cc"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "HentaiZone",
@@ -207,7 +220,8 @@
         "id": "4897336575284771091",
         "baseUrl": "https://hentaizone.xyz"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "HistoireDHentai",
@@ -222,7 +236,8 @@
         "id": "6899189456839494153",
         "baseUrl": "https://hhentai.fr"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Japscan",
@@ -237,7 +252,8 @@
         "id": "11",
         "baseUrl": "https://www.japscan.foo/mangas/?sort=popular&p=1"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Kiwiya Scans",
@@ -252,7 +268,8 @@
         "id": "8654267899929745421",
         "baseUrl": "https://kiwiyascans.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "LanorTrad",
@@ -267,7 +284,8 @@
         "id": "6624592926208705847",
         "baseUrl": "https://lanortrad.netlify.app"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Lelmanga",
@@ -282,7 +300,8 @@
         "id": "8647761747185981431",
         "baseUrl": "https://www.lelmanga.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Lelscan-VF",
@@ -297,7 +316,8 @@
         "id": "4874205281198767614",
         "baseUrl": "https://lelscanfr.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Les Poroiniens",
@@ -312,7 +332,8 @@
         "id": "7783284177278678538",
         "baseUrl": "https://lesporoiniens.org"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Manga-Corporation",
@@ -327,7 +348,8 @@
         "id": "1528177119657303302",
         "baseUrl": "https://manga-corporation.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "MangaHub.fr",
@@ -342,7 +364,8 @@
         "id": "3294884430139323314",
         "baseUrl": "https://mangahub.fr"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Mangakawaii",
@@ -357,7 +380,8 @@
         "id": "1384625280015637699",
         "baseUrl": "https://www.mangakawaii.io"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "MangaMoins",
@@ -372,7 +396,8 @@
         "id": "6508647660473520087",
         "baseUrl": "https://mangamoins.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "MangaNova",
@@ -387,7 +412,8 @@
         "id": "514127183927359583",
         "baseUrl": "https://www.manga-nova.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Manga-Scantrad",
@@ -402,7 +428,8 @@
         "id": "540252682818453285",
         "baseUrl": "https://manga-scantrad.io"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Mangas-Origines.fr",
@@ -417,7 +444,8 @@
         "id": "4803238581797687746",
         "baseUrl": "https://mangas-origines.fr"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Mangas Scans",
@@ -432,7 +460,8 @@
         "id": "8284543629565327451",
         "baseUrl": "https://mangas-scans.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Ortega Scans",
@@ -447,7 +476,8 @@
         "id": "8598370605081191622",
         "baseUrl": "https://ortegascans.fr"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Pantheon Scan",
@@ -462,7 +492,8 @@
         "id": "1615599506055429686",
         "baseUrl": "https://pantheon-scan.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Perf Scan",
@@ -477,7 +508,8 @@
         "id": "4533007917829146766",
         "baseUrl": "https://perf-scan.xyz"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "PhenixScans",
@@ -492,7 +524,8 @@
         "id": "3854605086026361521",
         "baseUrl": "https://phenix-scans.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Pornhwa.io",
@@ -507,7 +540,8 @@
         "id": "2312454299295279659",
         "baseUrl": "https://pornhwa.io"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Poseidon Scans",
@@ -522,7 +556,8 @@
         "id": "8936307069044646761",
         "baseUrl": "https://poseidon-scans.co"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Raijin Scans",
@@ -537,7 +572,8 @@
         "id": "8373267671495516033",
         "baseUrl": "https://raijin-scans.fr"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Reaper Scans",
@@ -552,7 +588,8 @@
         "id": "8021882997341141274",
         "baseUrl": "https://reaper-scans.fr"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Rimu Scans",
@@ -567,7 +604,8 @@
         "id": "203984087587807085",
         "baseUrl": "https://rimu-scans.fr"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "X-Manga",
@@ -582,7 +620,8 @@
         "id": "4153742697148883998",
         "baseUrl": "https://x-manga.org"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Scan-Manga",
@@ -597,7 +636,8 @@
         "id": "2062108502806113139",
         "baseUrl": "https://m.scan-manga.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "ScanR",
@@ -612,7 +652,8 @@
         "id": "5710047468564158686",
         "baseUrl": "https://teamscanr.fr"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "ScansFR",
@@ -627,7 +668,8 @@
         "id": "2639384491930845930",
         "baseUrl": "https://scansfr.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Scantrad Union",
@@ -642,7 +684,8 @@
         "id": "155525085323453412",
         "baseUrl": "https://scantrad-union.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Scan VF",
@@ -657,7 +700,8 @@
         "id": "2455131357585282669",
         "baseUrl": "https://www.scan-vf.net"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Siren Scans FR",
@@ -672,7 +716,8 @@
         "id": "9130638185861146476",
         "baseUrl": "https://sirenscans.fr"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Soft Epsilon Scan",
@@ -687,7 +732,8 @@
         "id": "4969929389259348100",
         "baseUrl": "https://epsilonsoft.to"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Sushi-Scan",
@@ -702,7 +748,8 @@
         "id": "6516188872647980679",
         "baseUrl": "https://sushiscan.net"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Sushiscan.fr",
@@ -717,7 +764,8 @@
         "id": "3196884165456788667",
         "baseUrl": "https://sushiscan.fr"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Toon FR",
@@ -732,7 +780,8 @@
         "id": "3235818654344600611",
         "baseUrl": "https://toonfr.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "YaoiScan",
@@ -747,6 +796,7 @@
         "id": "7333825394865171341",
         "baseUrl": "https://yaoiscan.fr"
       }
-    ]
+    ],
+    "isFullySupported": false
   }
 ]

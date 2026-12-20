@@ -10,7 +10,7 @@ export class RistoAnimeSource extends AnimeSource {
     super(
       'ma.autakimi.extension.ar.ristoanime',
       'RistoAnime',
-      '0.0.6',
+      '0.0.7',
       'https://ristoanime.cc',
       'ar',
       'ma.autakimi.extension.ar.ristoanime',
@@ -497,6 +497,9 @@ export class RistoAnimeSource extends AnimeSource {
       let src = $(el).attr('data-watch')
       if (src) {
         if (src.startsWith('//')) src = `https:${src}`
+        if (src.includes('mega.nz/embed/')) {
+          src = src.replace(/\.html$/i, '')
+        }
 
         // Auto-play support for common providers
         if (
@@ -531,6 +534,9 @@ export class RistoAnimeSource extends AnimeSource {
       let src = $(el).attr('src') || $(el).attr('data-src') || ''
       if (src) {
         if (src.startsWith('//')) src = `https:${src}`
+        if (src.includes('mega.nz/embed/')) {
+          src = src.replace(/\.html$/i, '')
+        }
 
         // Auto-play support for common providers
         if (
@@ -559,7 +565,7 @@ export const config = {
   pkg: 'ma.autakimi.extension.ar.ristoanime',
   lang: 'ar',
   type: 'anime',
-  version: '0.0.6',
+  version: '0.0.7',
   status: 'supported',
   baseClass: 'Native',
   sources: [{ name: 'RistoAnime', id: '12345', baseUrl: 'https://ristoanime.cc' }]
