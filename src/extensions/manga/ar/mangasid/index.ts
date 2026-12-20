@@ -222,8 +222,7 @@ export const config = {
   pkg: 'ma.autakimi.extension.ar.mangasid',
   lang: 'ar',
   version: '0.0.1',
-  status: 'supported',
-  isFullySupported: true,
+  status: 'partial',
   nsfw: 0,
   baseClass: 'Native',
   sources: [

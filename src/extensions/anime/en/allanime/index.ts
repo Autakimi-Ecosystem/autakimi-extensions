@@ -322,8 +322,7 @@ export const config = {
   lang: 'en',
   type: 'anime',
   version: '0.0.1',
-  status: 'supported',
-  isFullySupported: true,
+  status: 'partial',
   baseClass: 'Native',
   sources: [{ name: 'AllAnime', id: 'allanime-en', baseUrl: 'https://allmanga.to' }]
 }

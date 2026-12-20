@@ -12,7 +12,8 @@
         "id": "3472625749271868375",
         "baseUrl": "https://arabshentai.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Arab Toons",
@@ -27,7 +28,8 @@
         "id": "2424761902286195560",
         "baseUrl": "https://arabtoons.net"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "ArbxComix",
@@ -42,7 +44,8 @@
         "id": "6405758918736185117",
         "baseUrl": "https://arbxcomix.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Area Manga",
@@ -57,7 +60,8 @@
         "id": "8112280317896333809",
         "baseUrl": "https://ar.kenmanga.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Area Scans",
@@ -72,7 +76,8 @@
         "id": "241593018172482505",
         "baseUrl": "https://ar.areascans.org"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Azora",
@@ -80,7 +85,6 @@
     "lang": "ar",
     "version": "0.0.2",
     "status": "supported",
-    "isFullySupported": true,
     "nsfw": 0,
     "baseClass": "Native",
     "sources": [
@@ -90,7 +94,8 @@
         "id": "2482399499047903203",
         "baseUrl": "https://azorafly.com"
       }
-    ]
+    ],
+    "isFullySupported": true
   },
   {
     "name": "Comic Verse",
@@ -98,7 +103,6 @@
     "lang": "ar",
     "version": "0.0.2",
     "status": "supported",
-    "isFullySupported": true,
     "nsfw": 0,
     "baseClass": "Native",
     "sources": [
@@ -108,7 +112,8 @@
         "id": "7487319247633385575",
         "baseUrl": "https://arcomixverse.blogspot.com"
       }
-    ]
+    ],
+    "isFullySupported": true
   },
   {
     "name": "Hadess",
@@ -123,7 +128,8 @@
         "id": "5952392608448542590",
         "baseUrl": "https://www.hadess.xyz"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Detective Conan Ar",
@@ -138,7 +144,8 @@
         "id": "5702082694566979718",
         "baseUrl": "https://manga.detectiveconanar.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Dilar",
@@ -153,7 +160,8 @@
         "id": "6272541812251031526",
         "baseUrl": "https://dilar.tube#, https://golden.rest"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Empire Webtoon",
@@ -168,7 +176,8 @@
         "id": "2655166136445570124",
         "baseUrl": "https://webtoonempire-bl.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Eshadow",
@@ -183,7 +192,8 @@
         "id": "7833471811016140678",
         "baseUrl": "https://www.eshadow.net"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Golden Manga",
@@ -198,7 +208,8 @@
         "id": "3489418020253616456",
         "baseUrl": "https://goldenmanga.net"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Hentai Slayer",
@@ -213,7 +224,8 @@
         "id": "1383489648660567366",
         "baseUrl": "https://hentaislayer.net"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Hijala",
@@ -228,7 +240,8 @@
         "id": "917436262447415426",
         "baseUrl": "https://hijala.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Loner Translations",
@@ -236,7 +249,6 @@
     "lang": "ar",
     "version": "0.0.2",
     "status": "supported",
-    "isFullySupported": true,
     "nsfw": 0,
     "baseClass": "Native",
     "sources": [
@@ -246,7 +258,8 @@
         "id": "323105186892383931",
         "baseUrl": "https://loner-tl.blogspot.com"
       }
-    ]
+    ],
+    "isFullySupported": true
   },
   {
     "name": "3asq",
@@ -254,7 +267,6 @@
     "lang": "ar",
     "version": "0.0.2",
     "status": "supported",
-    "isFullySupported": true,
     "nsfw": 0,
     "baseClass": "Native",
     "sources": [
@@ -264,7 +276,8 @@
         "id": "1073624495230267708",
         "baseUrl": "https://3asq.online"
       }
-    ]
+    ],
+    "isFullySupported": true
   },
   {
     "name": "Manga Ai Land",
@@ -272,7 +285,6 @@
     "lang": "ar",
     "version": "0.0.2",
     "status": "supported",
-    "isFullySupported": true,
     "nsfw": 0,
     "baseClass": "Native",
     "sources": [
@@ -282,7 +294,8 @@
         "id": "7109397520501699498",
         "baseUrl": "https://manga-ai-land.blogspot.com"
       }
-    ]
+    ],
+    "isFullySupported": true
   },
   {
     "name": "MangaHub",
@@ -297,13 +310,15 @@
         "id": "9160891278578525988",
         "baseUrl": "https://www.mangaxhentai.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Mangalek",
     "pkg": "ma.autakimi.extension.ar.mangalek",
     "lang": "ar",
     "version": "0.0.2",
+    "status": "partial",
     "nsfw": 0,
     "sources": [
       {
@@ -313,13 +328,15 @@
         "baseUrl": "https://mangaleknet.com"
       }
     ],
-    "baseClass": "Native"
+    "baseClass": "Native",
+    "isFullySupported": false
   },
   {
     "name": "Mangalink",
     "pkg": "ma.autakimi.extension.ar.mangalink",
     "lang": "ar",
     "version": "0.0.2",
+    "status": "partial",
     "nsfw": 0,
     "baseClass": "Native",
     "sources": [
@@ -329,7 +346,8 @@
         "id": "3568795724496898351",
         "baseUrl": "https://link-manga.net"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "MangaLionz",
@@ -344,7 +362,8 @@
         "id": "2589550143244611118",
         "baseUrl": "https://manga-lionz.org"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "ProChan",
@@ -359,15 +378,15 @@
         "id": "7030606678664712682",
         "baseUrl": "https://prochan.net"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "MangaSid",
     "pkg": "ma.autakimi.extension.ar.mangasid",
     "lang": "ar",
     "version": "0.0.1",
-    "status": "supported",
-    "isFullySupported": true,
+    "status": "partial",
     "nsfw": 0,
     "baseClass": "Native",
     "sources": [
@@ -377,13 +396,15 @@
         "id": "7657007209499352345",
         "baseUrl": "https://mangasid.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "MangaSpark",
     "pkg": "ma.autakimi.extension.ar.mangaspark",
     "lang": "ar",
     "version": "0.0.2",
+    "status": "partial",
     "nsfw": 0,
     "baseClass": "Native",
     "sources": [
@@ -393,13 +414,15 @@
         "id": "2436176998646301840",
         "baseUrl": "https://sparkmanga.net"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Manga Starz",
     "pkg": "ma.autakimi.extension.ar.mangastarz",
     "lang": "ar",
     "version": "0.0.2",
+    "status": "partial",
     "nsfw": 0,
     "baseClass": "Native",
     "sources": [
@@ -409,7 +432,8 @@
         "id": "6058166507489091982",
         "baseUrl": "https://starzmanga.org"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "MangaSwat",
@@ -417,7 +441,6 @@
     "lang": "ar",
     "version": "0.0.2",
     "status": "supported",
-    "isFullySupported": true,
     "nsfw": 0,
     "sources": [
       {
@@ -427,7 +450,8 @@
         "baseUrl": "https://appswat.com"
       }
     ],
-    "baseClass": "Native"
+    "baseClass": "Native",
+    "isFullySupported": true
   },
   {
     "name": "Manga Tales",
@@ -442,7 +466,8 @@
         "id": "5218550345649535189",
         "baseUrl": "https://www.mangatales.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "MangaTek",
@@ -458,7 +483,8 @@
         "id": "1011491016492324749",
         "baseUrl": "https://mangatek.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "MangaTime",
@@ -473,7 +499,8 @@
         "id": "215553151312092548",
         "baseUrl": "https://mangatime.org"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "MangaTuk",
@@ -488,7 +515,8 @@
         "id": "4205255591548488472",
         "baseUrl": "https://mangatuk.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Mangax Core",
@@ -503,7 +531,8 @@
         "id": "9042359004298978629",
         "baseUrl": "https://mangaxcore.xyz"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Manhatic",
@@ -518,7 +547,8 @@
         "id": "152314873890577786",
         "baseUrl": "https://manhatic.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Manhatok",
@@ -526,7 +556,6 @@
     "lang": "ar",
     "version": "0.0.2",
     "status": "supported",
-    "isFullySupported": true,
     "nsfw": 0,
     "baseClass": "Native",
     "sources": [
@@ -536,7 +565,8 @@
         "id": "743599002989616408",
         "baseUrl": "https://manhatok.blogspot.com"
       }
-    ]
+    ],
+    "isFullySupported": true
   },
   {
     "name": "Murim",
@@ -551,7 +581,8 @@
         "id": "4966914277555229831",
         "baseUrl": "https://www.murim.site"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Oduto",
@@ -566,7 +597,8 @@
         "id": "1862668423724227387",
         "baseUrl": "https://nb19u.blogspot.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Onma",
@@ -574,7 +606,6 @@
     "lang": "ar",
     "version": "0.0.2",
     "status": "supported",
-    "isFullySupported": true,
     "nsfw": 0,
     "baseClass": "Native",
     "sources": [
@@ -584,7 +615,8 @@
         "id": "3326207764385094270",
         "baseUrl": "https://onma.me"
       }
-    ]
+    ],
+    "isFullySupported": true
   },
   {
     "name": "Orca Manga",
@@ -599,7 +631,8 @@
         "id": "5634203247016722993",
         "baseUrl": "https://www.orcamanga.site"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Paradise BL",
@@ -614,7 +647,8 @@
         "id": "4957859168133378262",
         "baseUrl": "https://paradise-bl.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Rocks Manga",
@@ -622,7 +656,6 @@
     "lang": "ar",
     "version": "0.0.2",
     "status": "supported",
-    "isFullySupported": true,
     "nsfw": 0,
     "baseClass": "Native",
     "sources": [
@@ -632,7 +665,8 @@
         "id": "3324505543652797517",
         "baseUrl": "https://rocksmanga.com"
       }
-    ]
+    ],
+    "isFullySupported": true
   },
   {
     "name": "Scans 4u",
@@ -647,7 +681,8 @@
         "id": "2102721599186482805",
         "baseUrl": "https://4uscans.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Shqqaa Manga",
@@ -662,7 +697,8 @@
         "id": "6262106764679184511",
         "baseUrl": "https://www.shqqaa.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "StellarSaber",
@@ -677,7 +713,8 @@
         "id": "2142158598125421915",
         "baseUrl": "https://stellarsaber.pro"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Team X",
@@ -685,7 +722,6 @@
     "lang": "ar",
     "version": "0.0.2",
     "status": "supported",
-    "isFullySupported": true,
     "nsfw": 0,
     "sources": [
       {
@@ -695,7 +731,8 @@
         "baseUrl": "https://fareeqx.com"
       }
     ],
-    "baseClass": "Native"
+    "baseClass": "Native",
+    "isFullySupported": true
   },
   {
     "name": "WaveTeamy",
@@ -710,7 +747,8 @@
         "id": "898162339487144205",
         "baseUrl": "https://waveteamy.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "XSano Manga",
@@ -718,7 +756,6 @@
     "lang": "ar",
     "version": "0.0.2",
     "status": "supported",
-    "isFullySupported": true,
     "nsfw": 0,
     "baseClass": "Native",
     "sources": [
@@ -728,7 +765,8 @@
         "id": "6170348197605244575",
         "baseUrl": "https://www.xsano-manga.com"
       }
-    ]
+    ],
+    "isFullySupported": true
   },
   {
     "name": "Yokai",
@@ -736,7 +774,6 @@
     "lang": "ar",
     "version": "0.0.2",
     "status": "supported",
-    "isFullySupported": true,
     "nsfw": 0,
     "baseClass": "Native",
     "sources": [
@@ -746,7 +783,8 @@
         "id": "4337506350787725909",
         "baseUrl": "https://yokai-team.blogspot.com"
       }
-    ]
+    ],
+    "isFullySupported": true
   },
   {
     "name": "Yona Bar",
@@ -761,7 +799,8 @@
         "id": "8019959770180418614",
         "baseUrl": "https://yonaber.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Yuri Moon Sub",
@@ -776,6 +815,7 @@
         "id": "7833471811016150678",
         "baseUrl": "https://yurimoonsub.blogspot.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   }
 ]

@@ -211,7 +211,6 @@ export const config = {
   lang: 'ar',
   version: '0.0.2',
   status: 'supported',
-  isFullySupported: true,
   nsfw: 0,
   sources: [
     {

@@ -98,7 +98,7 @@ export class WitAnimeSource extends AnimeSource {
         title,
         coverUrl,
         url: animeUrl,
-        status: 'TV',
+        status: 'partial',
         author: '',
         artist: '',
         description: '',
@@ -352,7 +352,6 @@ export const config = {
   type: 'anime',
   version: '0.0.2',
   status: 'wip',
-  isFullySupported: false,
   baseClass: 'Native',
   sources: [{ name: 'WitAnime', id: 'witanime', baseUrl: 'https://witanime.site' }]
 }

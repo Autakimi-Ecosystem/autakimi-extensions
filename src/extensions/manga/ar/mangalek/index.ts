@@ -140,6 +140,7 @@ export const config = {
   pkg: 'ma.autakimi.extension.ar.mangalek',
   lang: 'ar',
   version: '0.0.2',
+  status: 'partial',
   nsfw: 0,
   sources: [
     {

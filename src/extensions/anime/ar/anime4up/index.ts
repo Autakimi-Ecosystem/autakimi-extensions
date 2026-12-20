@@ -344,8 +344,7 @@ export const config = {
   lang: 'ar',
   type: 'anime',
   version: '0.0.2',
-  status: 'supported',
-  isFullySupported: true,
+  status: 'partial',
   baseClass: 'Native',
   sources: [{ name: 'Anime4Up', id: 'anime4up', baseUrl: 'https://anime4up.quest' }]
 }

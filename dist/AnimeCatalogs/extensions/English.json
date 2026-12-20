@@ -5,8 +5,7 @@
     "lang": "en",
     "type": "anime",
     "version": "0.0.1",
-    "status": "supported",
-    "isFullySupported": true,
+    "status": "partial",
     "baseClass": "Native",
     "sources": [
       {
@@ -14,7 +13,8 @@
         "id": "allanime-en",
         "baseUrl": "https://allmanga.to"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "AnimeKhor",
@@ -22,7 +22,6 @@
     "lang": "en",
     "version": "0.0.1",
     "status": "supported",
-    "isFullySupported": true,
     "nsfw": 0,
     "mediaType": "anime",
     "baseClass": "Native",
@@ -33,7 +32,8 @@
         "id": "8901234567890123401",
         "baseUrl": "https://animekhor.org"
       }
-    ]
+    ],
+    "isFullySupported": true
   },
   {
     "name": "AnimeXin",
@@ -41,7 +41,6 @@
     "lang": "en",
     "version": "0.0.1",
     "status": "supported",
-    "isFullySupported": true,
     "nsfw": 0,
     "mediaType": "anime",
     "baseClass": "Native",
@@ -52,7 +51,8 @@
         "id": "8901234567890123403",
         "baseUrl": "https://animexin.dev"
       }
-    ]
+    ],
+    "isFullySupported": true
   },
   {
     "name": "DonghuaStream",
@@ -60,7 +60,6 @@
     "lang": "en",
     "version": "0.0.1",
     "status": "supported",
-    "isFullySupported": true,
     "nsfw": 0,
     "mediaType": "anime",
     "baseClass": "Native",
@@ -71,7 +70,8 @@
         "id": "8901234567890123404",
         "baseUrl": "https://donghuastream.org"
       }
-    ]
+    ],
+    "isFullySupported": true
   },
   {
     "name": "LuciferDonghua",
@@ -79,7 +79,6 @@
     "lang": "en",
     "version": "0.0.1",
     "status": "supported",
-    "isFullySupported": true,
     "nsfw": 0,
     "mediaType": "anime",
     "baseClass": "Native",
@@ -90,6 +89,7 @@
         "id": "8901234567890123402",
         "baseUrl": "https://luciferdonghua.in"
       }
-    ]
+    ],
+    "isFullySupported": true
   }
 ]

@@ -197,6 +197,13 @@ async function buildExtensionsAndCatalogs() {
 
           const id = config.pkg
 
+          const normalizedStatus =
+            typeof config.status === 'string' && config.status.trim()
+              ? config.status.trim().toLowerCase()
+              : config.isFullySupported === true
+                ? 'supported'
+                : undefined
+
           const sourceObj = {
             id: config.pkg,
             name: config.name,
@@ -205,11 +212,16 @@ async function buildExtensionsAndCatalogs() {
             icon: `autakimi-cache://local-icon/${config.pkg}.png`,
             nsfw: config.nsfw === 1 || config.nsfw === true,
             language: config.lang || 'all',
-            status: config.status,
-            isFullySupported: config.isFullySupported === true
+            status: normalizedStatus,
+            // Auto-derived for backward compatibility with older clients
+            isFullySupported: normalizedStatus === 'supported'
           }
 
-          const catalogEntry = config
+          const catalogEntry = {
+            ...config,
+            status: normalizedStatus,
+            isFullySupported: normalizedStatus === 'supported'
+          }
 
           if (type === 'manga') {
             if (!mangaCatalogs[config.lang]) mangaCatalogs[config.lang] = []
