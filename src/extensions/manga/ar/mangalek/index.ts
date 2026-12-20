@@ -7,7 +7,7 @@ export class MangaLek extends MadaraSource {
     super(
       'ma.autakimi.extension.ar.mangalek',
       'Manga Lek',
-      '0.0.3',
+      '0.0.4',
       'https://mangaleknet.com', // Updated to latest working mirror
       'ar',
       'ma.autakimi.extension.ar.mangalek',
@@ -53,12 +53,21 @@ export class MangaLek extends MadaraSource {
     params: Record<string, string>
   ): Promise<MangaPage> {
     const orderby = params.m_orderby || 'latest'
-    const url = `${this.baseUrl}/?m_orderby=${orderby}&page=${page}`
-    try {
-      const res = await this.parseMangaList(url, { page, silent: true })
-      if (res.manga && res.manga.length > 0) return res
-    } catch {}
+    // 1. Standard WordPress root pagination (/page/2/?m_orderby=... and /page/2/)
+    for (const url of [
+      `${this.baseUrl}/page/${page}/?m_orderby=${orderby}`,
+      `${this.baseUrl}/page/${page}/`,
+      `${this.baseUrl}/?m_orderby=${orderby}&page=${page}`
+    ]) {
+      try {
+        const res = await this.parseMangaList(url, { page, silent: true })
+        if (res.manga && res.manga.length > 0) {
+          return { ...res, hasNextPage: true }
+        }
+      } catch {}
+    }
 
+    // 2. Fallback to Madara load-more AJAX
     try {
       const body = `action=madara_load_more&page=${page}&template=html&vars[m_orderby]=${orderby}`
       const html = await this.fetchHtml(`${this.baseUrl}/wp-admin/admin-ajax.php`, {
@@ -149,7 +158,7 @@ export const config = {
   name: 'Mangalek',
   pkg: 'ma.autakimi.extension.ar.mangalek',
   lang: 'ar',
-  version: '0.0.3',
+  version: '0.0.4',
   status: 'partial',
   nsfw: 0,
   sources: [
