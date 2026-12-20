@@ -12,7 +12,8 @@
         "id": "4222375517460530289",
         "baseUrl": "https://www.dongmanmanhua.cn"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Iqiyi",
@@ -27,7 +28,8 @@
         "id": "2198877009406729694",
         "baseUrl": "https://www.iqiyi.com/manhua"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Tencent Comics (ac.qq.com)",
@@ -42,6 +44,7 @@
         "id": "6353436350537369479",
         "baseUrl": "https://m.ac.qq.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   }
 ]

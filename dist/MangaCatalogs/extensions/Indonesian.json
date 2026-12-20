@@ -1,20 +1,5 @@
 [
   {
-    "name": "Luvyaa",
-    "pkg": "ma.autakimi.extension.id.Luvyaa",
-    "lang": "id",
-    "version": "0.0.1",
-    "nsfw": 1,
-    "sources": [
-      {
-        "name": "Luvyaa",
-        "lang": "id",
-        "id": "1316015886884953118",
-        "baseUrl": "https://luvyaa.org"
-      }
-    ]
-  },
-  {
     "name": "Aarlas",
     "pkg": "ma.autakimi.extension.id.aarlas",
     "lang": "id",
@@ -27,7 +12,8 @@
         "id": "6495978594979776478",
         "baseUrl": "https://www.arlas.my.id"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Ainz Scans ID",
@@ -42,7 +28,8 @@
         "id": "6828652413569586396",
         "baseUrl": "https://v1.ainzscans01.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Astral Scans",
@@ -57,7 +44,8 @@
         "id": "829250309114015686",
         "baseUrl": "https://astralscans.top"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "BacaKomik",
@@ -72,7 +60,8 @@
         "id": "4383360263234319058",
         "baseUrl": "https://bacakomik.my"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Bacami",
@@ -87,7 +76,8 @@
         "id": "2677079941490683989",
         "baseUrl": "https://bacami.net"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "BirdToon",
@@ -102,7 +92,8 @@
         "id": "5159452498073169941",
         "baseUrl": "https://birdtoon.shop"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Comicazen",
@@ -117,7 +108,8 @@
         "id": "5405659151012562317",
         "baseUrl": "https://comicazen.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "CosmicScans.id",
@@ -132,7 +124,8 @@
         "id": "6559481336553833282",
         "baseUrl": "https://lc5.cosmicscans.asia"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "CrotPedia",
@@ -147,7 +140,8 @@
         "id": "4023890583976163058",
         "baseUrl": "https://crotpedia.net"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Dojing.net",
@@ -162,7 +156,8 @@
         "id": "8062443260299418342",
         "baseUrl": "https://dojing.net"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "DoujinDesu",
@@ -177,7 +172,8 @@
         "id": "7704282043609669342",
         "baseUrl": "https://doujindesu.tv"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Doujinku",
@@ -192,7 +188,8 @@
         "id": "4688509366795716377",
         "baseUrl": "https://doujinku.org"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "DreamTeams Scans",
@@ -207,7 +204,8 @@
         "id": "4473891485969679132",
         "baseUrl": "https://dreamteams.space"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "FloraScans",
@@ -222,7 +220,8 @@
         "id": "9169204836630672674",
         "baseUrl": "https://florascans.net"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Holotoon",
@@ -237,7 +236,8 @@
         "id": "3970113862660733375",
         "baseUrl": "https://01.holotoon.site"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Hwago",
@@ -252,7 +252,8 @@
         "id": "5490253431755133280",
         "baseUrl": "https://01.hwago.xyz"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "ReYume",
@@ -267,7 +268,8 @@
         "id": "1645729642561182833",
         "baseUrl": "https://www.re-yume.my.id"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Izanami Scans",
@@ -282,7 +284,8 @@
         "id": "831567442922111170",
         "baseUrl": "https://izanamiscans.my.id"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Kanzenin",
@@ -297,7 +300,8 @@
         "id": "8834320474567176246",
         "baseUrl": "https://kanzenin.info"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Kiryuu",
@@ -312,7 +316,8 @@
         "id": "3639673976007021338",
         "baseUrl": "https://v1.kiryuu.to"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "KlikManga",
@@ -327,7 +332,8 @@
         "id": "5213948951740602020",
         "baseUrl": "https://klikmanga.org"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "KLManhua",
@@ -342,7 +348,8 @@
         "id": "8867951597466474936",
         "baseUrl": "https://klmanhua.blogspot.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "APKOMIK",
@@ -357,7 +364,8 @@
         "id": "7875815514004535629",
         "baseUrl": "https://apkomik.cc"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Komik Cast",
@@ -372,7 +380,8 @@
         "id": "972717448578983812",
         "baseUrl": "https://v1.komikcast.fit"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Komik Dewasa",
@@ -387,7 +396,8 @@
         "id": "8753851309776247979",
         "baseUrl": "https://komikdewasa.mom"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Komikindo",
@@ -402,7 +412,8 @@
         "id": "1210328269637877420",
         "baseUrl": "https://komikindo.club"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "KomikIndo.co",
@@ -417,7 +428,8 @@
         "id": "734619124437406170",
         "baseUrl": "https://komiksin.net"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "KomikIndoID",
@@ -432,7 +444,8 @@
         "id": "5384836574731339537",
         "baseUrl": "https://komikindo.ch"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Komik Next G Online",
@@ -447,7 +460,8 @@
         "id": "5850393134813310906",
         "baseUrl": "https://komiknextgonline.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Komik Station",
@@ -462,7 +476,8 @@
         "id": "6148605743576635261",
         "baseUrl": "https://komikstation.org"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Komiktap",
@@ -477,7 +492,8 @@
         "id": "8162933120097302217",
         "baseUrl": "https://komiktap.info"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Komiku",
@@ -492,7 +508,8 @@
         "id": "4838485846640015979",
         "baseUrl": "https://komiku.org"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Komiku.com",
@@ -507,7 +524,8 @@
         "id": "8489420317813224728",
         "baseUrl": "https://01.komiku.asia"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Komikzoid",
@@ -522,7 +540,8 @@
         "id": "2556223347862084050",
         "baseUrl": "https://komikzoid.id"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "KumaPoi",
@@ -537,7 +556,8 @@
         "id": "5075847076783200426",
         "baseUrl": "https://kumapoi.info"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "KumoPoi",
@@ -552,7 +572,8 @@
         "id": "5610091745946956485",
         "baseUrl": "https://kumopoi.org"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "LepoyTL",
@@ -567,7 +588,8 @@
         "id": "1601772753251290758",
         "baseUrl": "https://www.lepoytl.my.id"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "LianScans",
@@ -582,7 +604,8 @@
         "id": "8863831356505058723",
         "baseUrl": "https://www.lianscans.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "LumireVerse",
@@ -597,7 +620,8 @@
         "id": "5049126293924101116",
         "baseUrl": "https://lumire.asia"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "LumosKomik",
@@ -612,7 +636,24 @@
         "id": "2530259860313477889",
         "baseUrl": "https://02.lumosgg.com"
       }
-    ]
+    ],
+    "isFullySupported": false
+  },
+  {
+    "name": "Luvyaa",
+    "pkg": "ma.autakimi.extension.id.Luvyaa",
+    "lang": "id",
+    "version": "0.0.1",
+    "nsfw": 1,
+    "sources": [
+      {
+        "name": "Luvyaa",
+        "lang": "id",
+        "id": "1316015886884953118",
+        "baseUrl": "https://luvyaa.org"
+      }
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Maid - Manga",
@@ -627,7 +668,8 @@
         "id": "5716614438725518956",
         "baseUrl": "https://www.maid.my.id"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Manga Can",
@@ -642,7 +684,8 @@
         "id": "4396938423130345004",
         "baseUrl": "https://mangacanblog.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "MangaKita",
@@ -657,7 +700,8 @@
         "id": "2550247158174867325",
         "baseUrl": "https://mangakita.me"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Mangakuri",
@@ -672,7 +716,8 @@
         "id": "8634079728231059906",
         "baseUrl": "https://mangakuri.org"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Mangalay",
@@ -687,7 +732,8 @@
         "id": "7859511511298731707",
         "baseUrl": "http://mangalay.blogspot.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Mangasusu",
@@ -702,7 +748,8 @@
         "id": "8157748444640827548",
         "baseUrl": "https://mangasusuku.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Ikiru",
@@ -717,7 +764,8 @@
         "id": "1532456597012176985",
         "baseUrl": "https://02.ikiru.wtf"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Siren Komik",
@@ -732,7 +780,8 @@
         "id": "8457447675410081142",
         "baseUrl": "https://sirenkomik.xyz"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "ManhwaDesu",
@@ -747,7 +796,8 @@
         "id": "8258394658125354785",
         "baseUrl": "https://manhwadesu.art"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Manhwahana",
@@ -762,7 +812,8 @@
         "id": "539577039733757268",
         "baseUrl": "https://manhwahana.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Manhwa Indo",
@@ -777,7 +828,8 @@
         "id": "862941840467210819",
         "baseUrl": "https://www.manhwaindo.my"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "ManhwaLand.mom",
@@ -792,7 +844,8 @@
         "id": "4281611327457686416",
         "baseUrl": "https://02.manhwaland.land"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Manhwa List",
@@ -807,7 +860,8 @@
         "id": "3111049819536223391",
         "baseUrl": "https://manhwalist02.site"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Manhwalist.org",
@@ -822,7 +876,8 @@
         "id": "1031213229391436059",
         "baseUrl": "https://isekaikomik.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Medusascans",
@@ -837,7 +892,8 @@
         "id": "8615016171845085290",
         "baseUrl": "https://medusascans.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "MG Komik",
@@ -852,7 +908,8 @@
         "id": "5845004992097969882",
         "baseUrl": "https://id.mgkomik.cc"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Mihentai",
@@ -867,7 +924,8 @@
         "id": "3141331376595743728",
         "baseUrl": "https://mihentai.net"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "MikoRoku",
@@ -882,7 +940,8 @@
         "id": "8593493873810750465",
         "baseUrl": "https://www.mikoroku.top"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Narasi Ninja",
@@ -897,7 +956,8 @@
         "id": "4748581925941451102",
         "baseUrl": "https://narasininja.net"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Natsu",
@@ -912,7 +972,8 @@
         "id": "778073414277513172",
         "baseUrl": "https://natsu.tv"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "NgamenKomik",
@@ -927,7 +988,8 @@
         "id": "4607768416266139943",
         "baseUrl": "https://ngamenkomik05.blogspot.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Ngomik (unoriginal)",
@@ -942,7 +1004,8 @@
         "id": "5360960267485387879",
         "baseUrl": "https://ngomik.mom"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Noromax",
@@ -957,7 +1020,8 @@
         "id": "2636071300407720294",
         "baseUrl": "https://noromax02.my.id"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "OkyyKomik",
@@ -972,7 +1036,8 @@
         "id": "8361715798247396418",
         "baseUrl": "https://www.okyykomik.my.id"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Omicaso",
@@ -987,7 +1052,8 @@
         "id": "7347711054392056906",
         "baseUrl": "https://omicaso.in"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "One Piece Berwarna",
@@ -1002,7 +1068,8 @@
         "id": "6327374097013138583",
         "baseUrl": "https://onepieceberwarna.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Ota Scans",
@@ -1017,7 +1084,8 @@
         "id": "2170345400165397182",
         "baseUrl": "https://yurilabs.my.id"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Pornhwa18",
@@ -1032,7 +1100,8 @@
         "id": "8483137484881504884",
         "baseUrl": "https://pornhwa18.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Pramramadhan",
@@ -1047,7 +1116,8 @@
         "id": "637793516114361627",
         "baseUrl": "https://01.pramramadhan.my.id"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Roseveil",
@@ -1062,7 +1132,8 @@
         "id": "5328028029485519937",
         "baseUrl": "https://roseveil.org"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Sasangeyou",
@@ -1077,7 +1148,8 @@
         "id": "1153502662292268302",
         "baseUrl": "https://sasangeyou.net"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Sekte Doujin",
@@ -1092,7 +1164,8 @@
         "id": "7949854430526190429",
         "baseUrl": "https://sektedoujin.cc"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Sekte Komik",
@@ -1107,7 +1180,8 @@
         "id": "7081372932062301579",
         "baseUrl": "https://sektekomik.xyz"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Shinigami",
@@ -1122,7 +1196,8 @@
         "id": "3411809758861089969",
         "baseUrl": "https://09.shinigami.asia"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Shirakami",
@@ -1137,7 +1212,8 @@
         "id": "7712565009997781291",
         "baseUrl": "https://shirakami.xyz"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "ShiroDoujin",
@@ -1152,7 +1228,8 @@
         "id": "8468586261171749665",
         "baseUrl": "https://shirodoujin.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "ShiyuraSub",
@@ -1167,7 +1244,8 @@
         "id": "7106013231844823613",
         "baseUrl": "https://shiyurasub.blogspot.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Siikomik",
@@ -1182,7 +1260,8 @@
         "id": "4762501899936439936",
         "baseUrl": "https://siikomik.net"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Softkomik",
@@ -1197,7 +1276,8 @@
         "id": "4398521787288838980",
         "baseUrl": "https://softkomik.co"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Soul Scans",
@@ -1212,7 +1292,8 @@
         "id": "8061354444776372735",
         "baseUrl": "https://soulscans.my.id"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "TheManga",
@@ -1227,7 +1308,8 @@
         "id": "4154955713546598190",
         "baseUrl": "https://themanga.my.id"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Tooncubus",
@@ -1242,7 +1324,8 @@
         "id": "8493327683322555504",
         "baseUrl": "https://www.tooncubus.top"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Ulas Comic",
@@ -1257,7 +1340,8 @@
         "id": "440952493414630310",
         "baseUrl": "https://www.ulascomic01.xyz"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "West Manga",
@@ -1272,7 +1356,8 @@
         "id": "8883916630998758688",
         "baseUrl": "https://westmanga.tv"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Kaguya",
@@ -1287,6 +1372,7 @@
         "id": "1557304490417397104",
         "baseUrl": "https://v1.kaguya.pro"
       }
-    ]
+    ],
+    "isFullySupported": false
   }
 ]

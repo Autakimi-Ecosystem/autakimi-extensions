@@ -12,7 +12,8 @@
         "id": "1396426423555611180",
         "baseUrl": "https://acomics.ru"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "AllHentai",
@@ -27,7 +28,8 @@
         "id": "1809051393403180443",
         "baseUrl": "https://20.allhen.online"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Com-X",
@@ -42,7 +44,8 @@
         "id": "1114173092141608635",
         "baseUrl": "https://com-x.life"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Desu",
@@ -57,7 +60,8 @@
         "id": "6684416167758830305",
         "baseUrl": "https://desu.uno"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "HenChan",
@@ -72,7 +76,8 @@
         "id": "5504588601186153612",
         "baseUrl": "https://xxl.hentaichan.live"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "HentaiLib",
@@ -87,7 +92,8 @@
         "id": "6425650164840473547",
         "baseUrl": "https://hentailib.me"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "InkStory",
@@ -102,7 +108,8 @@
         "id": "941207398290674942",
         "baseUrl": "https://inkstory.net"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "MangaBuff",
@@ -117,7 +124,8 @@
         "id": "4008409601887986192",
         "baseUrl": "https://mangabuff.ru"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "MangaChan",
@@ -132,7 +140,8 @@
         "id": "7",
         "baseUrl": "https://im.manga-chan.me"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Mangahub",
@@ -147,7 +156,8 @@
         "id": "8601336865408732240",
         "baseUrl": "https://mangahub.ru"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "MangaLib",
@@ -162,7 +172,8 @@
         "id": "6111047689498497237",
         "baseUrl": "https://mangalib.me"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "MangaPoisk",
@@ -177,7 +188,8 @@
         "id": "4092015241327675443",
         "baseUrl": "https://mangap.ru"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Manga-shi",
@@ -192,7 +204,8 @@
         "id": "735260312965788798",
         "baseUrl": "https://manga-shi.org"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "MintManga",
@@ -207,7 +220,8 @@
         "id": "6",
         "baseUrl": "https://2.mintmanga.one"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "MultiManga",
@@ -222,7 +236,8 @@
         "id": "3563652811323747247",
         "baseUrl": "https://multi-manga.today"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Nude-Moon",
@@ -237,7 +252,8 @@
         "id": "6384784374922886076",
         "baseUrl": "https://nude-moon.org"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "ReadManga",
@@ -252,7 +268,8 @@
         "id": "5",
         "baseUrl": "https://a.zazaza.me"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "RuMIX",
@@ -267,7 +284,8 @@
         "id": "6651547640332983611",
         "baseUrl": "https://rumix.me"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "SeiManga",
@@ -282,7 +300,8 @@
         "id": "6340120447386662351",
         "baseUrl": "https://1.seimanga.me"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "SelfManga",
@@ -297,7 +316,8 @@
         "id": "5227602742162454547",
         "baseUrl": "https://1.selfmanga.live"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Senkognito",
@@ -312,7 +332,8 @@
         "id": "8393977756208732343",
         "baseUrl": "https://senkuro.me"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Senkuro",
@@ -327,7 +348,8 @@
         "id": "1452500215874655811",
         "baseUrl": "https://senkuro.me"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "UniComics",
@@ -342,7 +364,8 @@
         "id": "6859623422196397486",
         "baseUrl": "https://unicomics.ru"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Usagi",
@@ -357,7 +380,8 @@
         "id": "5705163226489175947",
         "baseUrl": "https://web.usagi.one/"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "YagamiProject",
@@ -372,7 +396,8 @@
         "id": "5458965504724393093",
         "baseUrl": "https://read.yagami.me"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "YaoiChan",
@@ -387,7 +412,8 @@
         "id": "2466512768990363955",
         "baseUrl": "https://yaoi-chan.me"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "YaoiLib",
@@ -402,6 +428,7 @@
         "id": "2730544188738947015",
         "baseUrl": "https://v2.shlib.life"
       }
-    ]
+    ],
+    "isFullySupported": false
   }
 ]

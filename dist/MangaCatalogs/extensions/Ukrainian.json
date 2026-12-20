@@ -12,7 +12,8 @@
         "id": "4712783922379490416",
         "baseUrl": "https://honey-manga.com.ua"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "MangaInUa",
@@ -27,7 +28,8 @@
         "id": "7444761572611117628",
         "baseUrl": "https://manga.in.ua"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Zenko",
@@ -42,6 +44,7 @@
         "id": "8431849810637608898",
         "baseUrl": "https://zenko.online"
       }
-    ]
+    ],
+    "isFullySupported": false
   }
 ]

@@ -38,7 +38,7 @@
     "pkg": "ma.autakimi.extension.ar.ristoanime",
     "lang": "ar",
     "type": "anime",
-    "version": "0.0.6",
+    "version": "0.0.7",
     "status": "supported",
     "baseClass": "Native",
     "sources": [

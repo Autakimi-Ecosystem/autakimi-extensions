@@ -12,7 +12,8 @@
         "id": "1943011614685426671",
         "baseUrl": "https://www.alphapolis.co.jp"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Big Comics",
@@ -27,7 +28,8 @@
         "id": "2944603286439592172",
         "baseUrl": "https://bigcomics.jp"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Ciao Plus",
@@ -42,7 +44,8 @@
         "id": "1585589665574145721",
         "baseUrl": "https://ciao.shogakukan.co.jp"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "C",
@@ -57,7 +60,8 @@
         "id": "1222039348961733003",
         "baseUrl": "https://www.cmoa.jp"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Comic Boost",
@@ -72,7 +76,8 @@
         "id": "1188951475836296058",
         "baseUrl": "https://comic-boost.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Comic Border",
@@ -87,7 +92,8 @@
         "id": "1077630719925082256",
         "baseUrl": "https://comicborder.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Comic Days",
@@ -102,7 +108,8 @@
         "id": "5332604811772266259",
         "baseUrl": "https://comic-days.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Comic Earth Star",
@@ -117,7 +124,8 @@
         "id": "3574188328700228273",
         "baseUrl": "https://comic-earthstar.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "COMIC FUZ",
@@ -132,7 +140,8 @@
         "id": "7341666123577520203",
         "baseUrl": "https://comic-fuz.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Comic Gardo",
@@ -147,7 +156,8 @@
         "id": "3118962894631295374",
         "baseUrl": "https://comic-gardo.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Comic Grast",
@@ -162,7 +172,8 @@
         "id": "218928749727744731",
         "baseUrl": "https://novema.jp"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Comic MeDu",
@@ -177,7 +188,8 @@
         "id": "7310112963091407823",
         "baseUrl": "https://comic-medu.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Kiraboshi",
@@ -192,7 +204,8 @@
         "id": "7760875295931980663",
         "baseUrl": "https://kirapo.jp"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Comic Nettai",
@@ -207,7 +220,8 @@
         "id": "1398057210066455013",
         "baseUrl": "https://www.comicnettai.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Comico",
@@ -222,7 +236,8 @@
         "id": "4991718230921189832",
         "baseUrl": "https://www.comico.jp"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Comic Pash",
@@ -237,7 +252,8 @@
         "id": "6626616605316433619",
         "baseUrl": "https://comicpash.jp"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Comic Ride",
@@ -252,7 +268,8 @@
         "id": "6786869574657969795",
         "baseUrl": "https://comicride.jp"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Comic Ryu",
@@ -267,7 +284,8 @@
         "id": "516402804198118822",
         "baseUrl": "https://www.comic-ryu.jp"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Comic Y-OURs",
@@ -282,7 +300,8 @@
         "id": "6785510785647577495",
         "baseUrl": "https://comic-y-ours.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Comiplex",
@@ -297,7 +316,8 @@
         "id": "1322991157305499061",
         "baseUrl": "https://viewer.heros-web.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Corocoro Online",
@@ -312,7 +332,8 @@
         "id": "7653486023663086171",
         "baseUrl": "https://www.corocoro.jp"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "CyComi",
@@ -327,7 +348,8 @@
         "id": "8354556596244088751",
         "baseUrl": "https://cycomi.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Docomo",
@@ -342,7 +364,8 @@
         "id": "2833994049092509182",
         "baseUrl": "https://dbook.docomo.ne.jp"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "DRE Comics",
@@ -357,7 +380,8 @@
         "id": "1192219287792216887",
         "baseUrl": "https://drecom-media.jp"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "FireCross",
@@ -372,7 +396,8 @@
         "id": "6276622162610581454",
         "baseUrl": "https://firecross.jp"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Flower Comics",
@@ -387,7 +412,8 @@
         "id": "6525907185900913523",
         "baseUrl": "https://flowercomics.jp"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Gangan Online",
@@ -402,7 +428,8 @@
         "id": "1467355738916791140",
         "baseUrl": "https://www.ganganonline.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "GANMA!",
@@ -417,7 +444,8 @@
         "id": "8045942616403978870",
         "baseUrl": "https://ganma.jp"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Gaugau Monster Plus",
@@ -432,7 +460,8 @@
         "id": "9220365500598403749",
         "baseUrl": "https://gaugau.futabanet.jp"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Goraku Web",
@@ -447,7 +476,8 @@
         "id": "8261703368756535165",
         "baseUrl": "https://gorakuweb.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Hachiraw",
@@ -462,7 +492,8 @@
         "id": "8574043921162024664",
         "baseUrl": "https://hachiraw.net"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Ichicomi",
@@ -477,7 +508,8 @@
         "id": "2248461957459826404",
         "baseUrl": "https://ichicomi.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Idol. gravureprincess .date",
@@ -492,7 +524,8 @@
         "id": "5414342435310010512",
         "baseUrl": "https://idol.gravureprincess.date"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Jmanga",
@@ -507,7 +540,8 @@
         "id": "6141590427749684419",
         "baseUrl": "https://jmanga.codes"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "J-N Books",
@@ -522,7 +556,8 @@
         "id": "2876739237900975302",
         "baseUrl": "https://comic.j-nbooks.jp"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Jump Rookie!",
@@ -537,7 +572,8 @@
         "id": "4194563020378281165",
         "baseUrl": "https://rookie.shonenjump.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "KadoComi",
@@ -552,7 +588,8 @@
         "id": "8396089563187142394",
         "baseUrl": "https://comic-walker.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "KimiComi",
@@ -567,7 +604,8 @@
         "id": "645302785022492537",
         "baseUrl": "https://kimicomi.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "KissLove",
@@ -582,7 +620,8 @@
         "id": "6304246026723672697",
         "baseUrl": "https://klz9.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "KL Raw",
@@ -597,7 +636,8 @@
         "id": "7433897302034602657",
         "baseUrl": "https://www.klraw.info"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Kumaraw",
@@ -612,7 +652,8 @@
         "id": "6580524146378639197",
         "baseUrl": "https://kumaraw.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Kurage Bunch",
@@ -627,7 +668,8 @@
         "id": "3000787516439188863",
         "baseUrl": "https://kuragebunch.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Line Manga",
@@ -642,7 +684,8 @@
         "id": "7324763859222949244",
         "baseUrl": "https://manga.line.me"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Magazine Pocket",
@@ -657,7 +700,8 @@
         "id": "583369548372015159",
         "baseUrl": "https://pocket.shonenmagazine.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "MAGCOMI",
@@ -672,7 +716,8 @@
         "id": "8643773902904736600",
         "baseUrl": "https://magcomi.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "MagKan",
@@ -687,7 +732,8 @@
         "id": "8826192789792786070",
         "baseUrl": "https://kansai.mag-garden.co.jp"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Manga1000",
@@ -702,7 +748,8 @@
         "id": "2990178902658283254",
         "baseUrl": "https://hachiraw.win"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "MangaBang Comics",
@@ -717,7 +764,8 @@
         "id": "6323380629311776595",
         "baseUrl": "https://comics.manga-bang.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Champion Cross",
@@ -732,7 +780,8 @@
         "id": "4711824862797870329",
         "baseUrl": "https://championcross.jp"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "NihonKuni",
@@ -747,7 +796,8 @@
         "id": "3811800324362294701",
         "baseUrl": "https://nihonkuni.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "MangaKuro",
@@ -762,7 +812,8 @@
         "id": "4278045440527026000",
         "baseUrl": "https://mangakuro.net"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Manga Mura",
@@ -777,7 +828,8 @@
         "id": "1006356371941619891",
         "baseUrl": "https://mangamura.net"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Manga One",
@@ -792,7 +844,8 @@
         "id": "7948822981386785924",
         "baseUrl": "https://manga-one.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Manga-Park",
@@ -807,7 +860,8 @@
         "id": "2905661176145448719",
         "baseUrl": "https://manga-park.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Manga Toshokan Z",
@@ -822,7 +876,8 @@
         "id": "7564150377964448106",
         "baseUrl": "https://www.mangaz.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Manga UP! (Japan)",
@@ -837,7 +892,8 @@
         "id": "697820552173578283",
         "baseUrl": "https://www.manga-up.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Mokuro",
@@ -852,7 +908,8 @@
         "id": "3707487231227345638",
         "baseUrl": "https://mokuro.moe"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "MomonGA",
@@ -867,7 +924,8 @@
         "id": "5332628982027198645",
         "baseUrl": "https://momon-ga.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Nicomanga",
@@ -882,7 +940,8 @@
         "id": "5680590515266301834",
         "baseUrl": "https://nicomanga.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Nicovideo Seiga",
@@ -897,7 +956,8 @@
         "id": "1452408892924080686",
         "baseUrl": "https://sp.manga.nicovideo.jp"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Nikkangecchan",
@@ -912,7 +972,8 @@
         "id": "5200293225675847390",
         "baseUrl": "https://nikkangecchan.jp"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Ohta Web Comic",
@@ -927,7 +988,8 @@
         "id": "1056568527385317039",
         "baseUrl": "https://webcomic.ohtabooks.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Pash Up!",
@@ -942,7 +1004,8 @@
         "id": "4500173675620672840",
         "baseUrl": "https://pash-up.jp"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Piccoma",
@@ -957,7 +1020,8 @@
         "id": "7159690625157327655",
         "baseUrl": "https://piccoma.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Pixiv Comic",
@@ -972,7 +1036,8 @@
         "id": "2937751339618832603",
         "baseUrl": "https://comic.pixiv.net"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Raw1001",
@@ -987,7 +1052,8 @@
         "id": "3349575794425308347",
         "baseUrl": "https://raw1001.net"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Raw18",
@@ -1002,7 +1068,8 @@
         "id": "2238636513447052332",
         "baseUrl": "https://raw18.rest"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "RawBaka",
@@ -1017,7 +1084,8 @@
         "id": "6022634600056613514",
         "baseUrl": "https://rawbaka.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Rawdevart.art",
@@ -1032,7 +1100,8 @@
         "id": "3401714773439070137",
         "baseUrl": "https://rawdevart.art"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "RawINU",
@@ -1047,7 +1116,8 @@
         "id": "7788489411010171607",
         "baseUrl": "https://rawinu.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Rawkuma",
@@ -1062,7 +1132,8 @@
         "id": "5746834068092446709",
         "baseUrl": "https://rawkuma.net"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "WeLoveManga",
@@ -1077,7 +1148,8 @@
         "id": "7595224096258102519",
         "baseUrl": "https://weloma.art"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Raw Otaku",
@@ -1092,7 +1164,8 @@
         "id": "7370546749583817262",
         "baseUrl": "https://rawotaku.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Raw UwU",
@@ -1107,7 +1180,8 @@
         "id": "2270841189174019045",
         "baseUrl": "https://rawuwu.net"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "RawJX",
@@ -1122,7 +1196,8 @@
         "id": "7950551186567193810",
         "baseUrl": "https://rawjx.net"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "RimacomiPlus",
@@ -1137,7 +1212,8 @@
         "id": "8784054084293367959",
         "baseUrl": "https://rimacomiplus.jp"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Sen Manga",
@@ -1152,7 +1228,8 @@
         "id": "7715542271185249444",
         "baseUrl": "https://raw.senmanga.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Shonen Jump+",
@@ -1167,7 +1244,8 @@
         "id": "5161357527629843269",
         "baseUrl": "https://shonenjumpplus.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Sunday Web Every",
@@ -1182,7 +1260,8 @@
         "id": "8083066303045184316",
         "baseUrl": "https://www.sunday-webry.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "TakeComic",
@@ -1197,7 +1276,8 @@
         "id": "5158991361251014104",
         "baseUrl": "https://takecomic.jp"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Tonari no Young Jump",
@@ -1212,7 +1292,8 @@
         "id": "5726629019734498294",
         "baseUrl": "https://tonarinoyj.jp"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Twi4",
@@ -1227,7 +1308,8 @@
         "id": "493846804748918744",
         "baseUrl": "https://sai-zen-sen.jp/comics/twi4/"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "U-NEXT",
@@ -1242,7 +1324,8 @@
         "id": "1896940876613282856",
         "baseUrl": "https://video.unext.jp"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Love4u",
@@ -1257,7 +1340,8 @@
         "id": "1647179844716143786",
         "baseUrl": "https://love4u.net"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Weekly Young Magazine",
@@ -1278,7 +1362,8 @@
         "id": "2227240489801599645",
         "baseUrl": "https://yanmaga.jp"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Young Jump+",
@@ -1293,7 +1378,8 @@
         "id": "3322701627784242064",
         "baseUrl": "https://ynjn.jp"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Yomonga",
@@ -1308,7 +1394,8 @@
         "id": "7561635982432447429",
         "baseUrl": "https://www.yomonga.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Young Animal",
@@ -1323,7 +1410,8 @@
         "id": "3590997004623427971",
         "baseUrl": "https://younganimal.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Young Champion",
@@ -1338,7 +1426,8 @@
         "id": "162182610453532778",
         "baseUrl": "https://youngchampion.jp"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Zebrack",
@@ -1353,7 +1442,8 @@
         "id": "4709947565690324919",
         "baseUrl": "https://zebrack-comic.shueisha.co.jp"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Zenon",
@@ -1368,7 +1458,8 @@
         "id": "5353704886651317926",
         "baseUrl": "https://comic-zenon.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Zerosum Online",
@@ -1383,6 +1474,7 @@
         "id": "8525996702535864887",
         "baseUrl": "https://zerosumonline.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   }
 ]

@@ -12,7 +12,8 @@
         "id": "726858430404746545",
         "baseUrl": "http://www.agcscanlation.it/"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "DigitalTeam",
@@ -27,7 +28,8 @@
         "id": "4450188005228586123",
         "baseUrl": "https://dgtread.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "GTO The Great Site",
@@ -42,7 +44,8 @@
         "id": "2773063800266255222",
         "baseUrl": "https://reader.gtothegreatsite.net"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Hasta Team",
@@ -57,7 +60,8 @@
         "id": "3278618591126542009",
         "baseUrl": "https://reader.hastateam.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "HentaiArchive",
@@ -72,7 +76,8 @@
         "id": "6052929656772429531",
         "baseUrl": "https://www.hentai-archive.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "HentaiFantasy",
@@ -87,7 +92,8 @@
         "id": "398037379041422243",
         "baseUrl": "https://hentaifantasy.it/index.php"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Juin Jutsu Team Reader",
@@ -102,7 +108,8 @@
         "id": "1779918793601923139",
         "baseUrl": "https://www.juinjutsureader.ovh"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "LupiTeam",
@@ -117,7 +124,8 @@
         "id": "148102640598931038",
         "baseUrl": "https://lupiteam.net"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Mangaworld",
@@ -132,7 +140,8 @@
         "id": "7114846210461894145",
         "baseUrl": "https://www.mangaworld.mx"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "MangaworldAdult",
@@ -147,7 +156,8 @@
         "id": "392961957042768607",
         "baseUrl": "https://www.mangaworldadult.net"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "NIFTeam",
@@ -162,7 +172,8 @@
         "id": "7816508865953731299",
         "baseUrl": "https://read-nifteam.info"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Phoenix Scans",
@@ -177,7 +188,8 @@
         "id": "6272882172599295519",
         "baseUrl": "https://www.phoenixscans.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "TuttoAnimeManga",
@@ -192,7 +204,8 @@
         "id": "2102507871480604746",
         "baseUrl": "https://tuttoanimemanga.net"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "Walpurgi Scan",
@@ -207,7 +220,8 @@
         "id": "6566957355096372149",
         "baseUrl": "https://www.walpurgiscan.it"
       }
-    ]
+    ],
+    "isFullySupported": false
   },
   {
     "name": "ZeurelScan",
@@ -222,6 +236,7 @@
         "id": "8830049663587145084",
         "baseUrl": "https://www.zeurelscan.com"
       }
-    ]
+    ],
+    "isFullySupported": false
   }
 ]
