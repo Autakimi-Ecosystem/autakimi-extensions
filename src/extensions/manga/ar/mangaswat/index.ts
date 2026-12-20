@@ -4,7 +4,7 @@ export class MangaSwat implements ISourceAdapter {
   public id = 'ma.autakimi.extension.ar.mangaswat'
   public name = 'MangaSwat'
   public mediaType: 'manga' | 'anime' = 'manga'
-  public version = '0.0.1'
+  public version = '0.0.2'
   public theme = 'custom-api'
   public baseUrl = 'https://meshmanga.com'
   public get apiUrl() {
@@ -209,7 +209,9 @@ export const config = {
   name: 'MangaSwat',
   pkg: 'ma.autakimi.extension.ar.mangaswat',
   lang: 'ar',
-  version: '0.0.1',
+  version: '0.0.2',
+  status: 'supported',
+  isFullySupported: true,
   nsfw: 0,
   sources: [
     {

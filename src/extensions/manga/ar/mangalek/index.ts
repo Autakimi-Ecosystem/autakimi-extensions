@@ -7,8 +7,8 @@ export class MangaLek extends MadaraSource {
     super(
       'ma.autakimi.extension.ar.mangalek',
       'Manga Lek',
-      '0.0.1',
-      'https://lekmanga.online', // Updated to latest working mirror
+      '0.0.2',
+      'https://mangaleknet.com', // Updated to latest working mirror
       'ar',
       'ma.autakimi.extension.ar.mangalek',
       false
@@ -139,14 +139,14 @@ export const config = {
   name: 'Mangalek',
   pkg: 'ma.autakimi.extension.ar.mangalek',
   lang: 'ar',
-  version: '0.0.1',
+  version: '0.0.2',
   nsfw: 0,
   sources: [
     {
       name: 'مانجا ليك',
       lang: 'ar',
       id: '918460697583900080',
-      baseUrl: 'https://lek-manga.net'
+      baseUrl: 'https://mangaleknet.com'
     }
   ],
   baseClass: 'Native'

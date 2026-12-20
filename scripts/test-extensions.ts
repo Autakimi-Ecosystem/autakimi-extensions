@@ -5,6 +5,16 @@ import { MangaLek } from '../src/extensions/manga/ar/mangalek/index'
 import { MangaSid } from '../src/extensions/manga/ar/mangasid/index'
 import { MangaSwat } from '../src/extensions/manga/ar/mangaswat/index'
 import { TeamX } from '../src/extensions/manga/ar/teamx/index'
+import { Azora } from '../src/extensions/manga/ar/azora/index'
+import { Manga3asq } from '../src/extensions/manga/ar/manga3asq/index'
+import { Onma } from '../src/extensions/manga/ar/onma/index'
+import { RocksManga } from '../src/extensions/manga/ar/rocksmanga/index'
+import { ComicVerse } from '../src/extensions/manga/ar/comicverse/index'
+import { MangaAiLand } from '../src/extensions/manga/ar/mangaailand/index'
+import { LonerTranslations } from '../src/extensions/manga/ar/lonertranslations/index'
+import { Manhatok } from '../src/extensions/manga/ar/manhatok/index'
+import { XSanoManga } from '../src/extensions/manga/ar/xsanomanga/index'
+import { Yokai } from '../src/extensions/manga/ar/yokai/index'
 
 interface TestResult {
   name: string
@@ -30,7 +40,17 @@ async function runHealthCheck() {
     { name: 'MangaLek', instance: new MangaLek() },
     { name: 'MangaSid', instance: new MangaSid() },
     { name: 'MangaSwat', instance: new MangaSwat() },
-    { name: 'Team X', instance: new TeamX() }
+    { name: 'Team X', instance: new TeamX() },
+    { name: 'Azora', instance: new Azora() },
+    { name: '3asq', instance: new Manga3asq() },
+    { name: 'Onma', instance: new Onma() },
+    { name: 'Rocks Manga', instance: new RocksManga() },
+    { name: 'Comic Verse', instance: new ComicVerse() },
+    { name: 'Manga Ai Land', instance: new MangaAiLand() },
+    { name: 'Loner Translations', instance: new LonerTranslations() },
+    { name: 'Manhatok', instance: new Manhatok() },
+    { name: 'XSano Manga', instance: new XSanoManga() },
+    { name: 'Yokai', instance: new Yokai() }
   ]
 
   const results: TestResult[] = []
