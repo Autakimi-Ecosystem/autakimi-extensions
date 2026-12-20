@@ -60,6 +60,46 @@
       "language": "en",
       "status": "supported",
       "isFullySupported": true
+    },
+    {
+      "id": "ma.autakimi.extension.en.animekhor",
+      "name": "AnimeKhor",
+      "url": "https://animekhor.org",
+      "icon": "autakimi-cache://local-icon/ma.autakimi.extension.en.animekhor.png",
+      "nsfw": false,
+      "language": "en",
+      "status": "supported",
+      "isFullySupported": true
+    },
+    {
+      "id": "ma.autakimi.extension.en.animexin",
+      "name": "AnimeXin",
+      "url": "https://animexin.dev",
+      "icon": "autakimi-cache://local-icon/ma.autakimi.extension.en.animexin.png",
+      "nsfw": false,
+      "language": "en",
+      "status": "supported",
+      "isFullySupported": true
+    },
+    {
+      "id": "ma.autakimi.extension.en.donghuastream",
+      "name": "DonghuaStream",
+      "url": "https://donghuastream.org",
+      "icon": "autakimi-cache://local-icon/ma.autakimi.extension.en.donghuastream.png",
+      "nsfw": false,
+      "language": "en",
+      "status": "supported",
+      "isFullySupported": true
+    },
+    {
+      "id": "ma.autakimi.extension.en.luciferdonghua",
+      "name": "LuciferDonghua",
+      "url": "https://luciferdonghua.in",
+      "icon": "autakimi-cache://local-icon/ma.autakimi.extension.en.luciferdonghua.png",
+      "nsfw": false,
+      "language": "en",
+      "status": "supported",
+      "isFullySupported": true
     }
   ]
 }
