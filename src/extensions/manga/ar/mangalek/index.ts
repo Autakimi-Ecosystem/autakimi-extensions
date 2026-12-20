@@ -7,7 +7,7 @@ export class MangaLek extends MadaraSource {
     super(
       'ma.autakimi.extension.ar.mangalek',
       'Manga Lek',
-      '0.0.2',
+      '0.0.3',
       'https://mangaleknet.com', // Updated to latest working mirror
       'ar',
       'ma.autakimi.extension.ar.mangalek',
@@ -15,9 +15,13 @@ export class MangaLek extends MadaraSource {
     )
   }
 
-  // MangaLek blocks /manga/ and /series/ with 403, but allows / (root)
+  // MangaLek blocks /manga/ and /series/ with 403, so query root with m_orderby first
   async fetchPopular(page: number): Promise<MangaPage> {
     if (page === 1) {
+      const sorted = await this.parseMangaList(`${this.baseUrl}/?m_orderby=views`, { silent: true })
+      if (sorted.manga.length > 0) {
+        return { ...sorted, hasNextPage: true }
+      }
       const res = await this.parseMangaList(this.baseUrl, { silent: true })
       if (res.manga.length > 0) {
         return { ...res, hasNextPage: true }
@@ -29,6 +33,12 @@ export class MangaLek extends MadaraSource {
 
   async fetchLatest(page: number): Promise<MangaPage> {
     if (page === 1) {
+      const sorted = await this.parseMangaList(`${this.baseUrl}/?m_orderby=latest`, {
+        silent: true
+      })
+      if (sorted.manga.length > 0) {
+        return { ...sorted, hasNextPage: true }
+      }
       const res = await this.parseMangaList(this.baseUrl, { silent: true })
       if (res.manga.length > 0) {
         return { ...res, hasNextPage: true }
@@ -139,7 +149,7 @@ export const config = {
   name: 'Mangalek',
   pkg: 'ma.autakimi.extension.ar.mangalek',
   lang: 'ar',
-  version: '0.0.2',
+  version: '0.0.3',
   status: 'partial',
   nsfw: 0,
   sources: [

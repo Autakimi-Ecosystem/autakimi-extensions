@@ -6,7 +6,7 @@ export class MangaLink extends MadaraSource {
     super(
       'ma.autakimi.extension.ar.mangalink',
       'Mangalink',
-      '0.0.2',
+      '0.0.3',
       'https://link-manga.net',
       'ar',
       'ma.autakimi.extension.ar.mangalink',
@@ -16,6 +16,8 @@ export class MangaLink extends MadaraSource {
 
   async fetchPopular(page: number): Promise<MangaPage> {
     if (page === 1) {
+      const sorted = await this.parseMangaList(`${this.baseUrl}/?m_orderby=views`, { silent: true })
+      if (sorted.manga.length > 0) return { ...sorted, hasNextPage: true }
       const res = await this.parseMangaList(this.baseUrl, { silent: true })
       if (res.manga.length > 0) return { ...res, hasNextPage: true }
     }
@@ -24,6 +26,10 @@ export class MangaLink extends MadaraSource {
 
   async fetchLatest(page: number): Promise<MangaPage> {
     if (page === 1) {
+      const sorted = await this.parseMangaList(`${this.baseUrl}/?m_orderby=latest`, {
+        silent: true
+      })
+      if (sorted.manga.length > 0) return { ...sorted, hasNextPage: true }
       const res = await this.parseMangaList(this.baseUrl, { silent: true })
       if (res.manga.length > 0) return { ...res, hasNextPage: true }
     }
@@ -35,7 +41,7 @@ export const config = {
   name: 'Mangalink',
   pkg: 'ma.autakimi.extension.ar.mangalink',
   lang: 'ar',
-  version: '0.0.2',
+  version: '0.0.3',
   status: 'partial',
   nsfw: 0,
   baseClass: 'Native',

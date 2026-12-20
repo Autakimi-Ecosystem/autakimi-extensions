@@ -317,7 +317,7 @@
     "name": "Mangalek",
     "pkg": "ma.autakimi.extension.ar.mangalek",
     "lang": "ar",
-    "version": "0.0.2",
+    "version": "0.0.3",
     "status": "partial",
     "nsfw": 0,
     "sources": [
@@ -335,7 +335,7 @@
     "name": "Mangalink",
     "pkg": "ma.autakimi.extension.ar.mangalink",
     "lang": "ar",
-    "version": "0.0.2",
+    "version": "0.0.3",
     "status": "partial",
     "nsfw": 0,
     "baseClass": "Native",
@@ -473,7 +473,8 @@
     "name": "MangaTek",
     "pkg": "ma.autakimi.extension.ar.mangatek",
     "lang": "ar",
-    "version": "0.0.1",
+    "version": "0.0.2",
+    "status": "partial",
     "nsfw": 0,
     "baseClass": "Native",
     "sources": [
