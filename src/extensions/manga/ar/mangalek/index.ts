@@ -7,7 +7,7 @@ export class MangaLek extends MadaraSource {
     super(
       'ma.autakimi.extension.ar.mangalek',
       'Manga Lek',
-      '0.0.7',
+      '0.0.8',
       'https://mangaleknet.com', // Updated to latest working mirror
       'ar',
       'ma.autakimi.extension.ar.mangalek',
@@ -43,36 +43,14 @@ export class MangaLek extends MadaraSource {
   }
 
   private async fetchMangaListByOrder(orderby: string, page: number): Promise<MangaPage> {
-    const candidates =
-      page === 1
-        ? [
-            `${this.baseUrl}/manga/?m_orderby=${orderby}`,
-            `${this.baseUrl}/?m_orderby=${orderby}`,
-            this.baseUrl
-          ]
-        : [
-            `${this.baseUrl}/manga/page/${page}/?m_orderby=${orderby}`,
-            `${this.baseUrl}/page/${page}/?m_orderby=${orderby}`,
-            `${this.baseUrl}/page/${page}/`,
-            `${this.baseUrl}/?paged=${page}`
-          ]
+    // 1. Primary: Madara admin-ajax.php endpoint (bypasses Cloudflare 403 and supports infinite pagination)
+    const ajaxRes = await this.fetchAjaxPagination(page, { m_orderby: orderby })
+    if (ajaxRes.manga.length > 0) return ajaxRes
 
-    // Race candidates in parallel so QuickJS never stalls on sequential timeouts
-    const attempts = candidates.map(async (url) => {
-      const res = await this.parseMangaList(url, { page, silent: true })
-      if (res.manga && res.manga.length > 0) {
-        return { ...res, hasNextPage: true }
-      }
-      throw new Error(`Empty result for ${url}`)
-    })
-
-    try {
-      return await (Promise as any).any(attempts)
-    } catch {}
-
-    if (page > 1) {
-      const ajaxRes = await this.fetchAjaxPagination(page, { m_orderby: orderby })
-      if (ajaxRes.manga.length > 0) return ajaxRes
+    // 2. Fallback: root HTML for page 1 only if AJAX is unavailable
+    if (page === 1) {
+      const rootRes = await this.parseMangaList(this.baseUrl, { page: 1, silent: true })
+      if (rootRes.manga.length > 0) return { ...rootRes, hasNextPage: true }
     }
 
     return { manga: [], hasNextPage: false }
@@ -83,20 +61,31 @@ export class MangaLek extends MadaraSource {
     params: Record<string, string>
   ): Promise<MangaPage> {
     const orderby = params.m_orderby || 'latest'
+    const sortQuery =
+      orderby === 'views'
+        ? 'vars[orderby]=meta_value_num&vars[meta_key]=_wp_manga_views'
+        : orderby === 'trending'
+          ? 'vars[orderby]=meta_value_num&vars[meta_key]=_wp_manga_day_views_value'
+          : orderby === 'new-manga' || orderby === 'new'
+            ? 'vars[orderby]=date'
+            : 'vars[orderby]=meta_value_num&vars[meta_key]=_latest_update'
+
     try {
-      const body = `action=madara_load_more&page=${page}&template=html&vars[m_orderby]=${orderby}`
+      const body = `action=madara_load_more&page=${Math.max(0, page - 1)}&template=madara-core/content/content-archive&vars[post_type]=wp-manga&vars[posts_per_page]=20&vars[paged]=${page}&vars[order]=desc&${sortQuery}`
       const html = await this.fetchHtml(`${this.baseUrl}/wp-admin/admin-ajax.php`, {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/x-www-form-urlencoded',
-          Referer: this.baseUrl
+          'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+          'X-Requested-With': 'XMLHttpRequest',
+          Referer: `${this.baseUrl}/`
         },
-        body
+        body,
+        silent: true
       })
       if (html) {
         const $ = cheerio.load(html)
         const manga = (this as any).parseMangaItems($)
-        return { manga, hasNextPage: manga.length > 0 }
+        return { manga, hasNextPage: manga.length >= 10 }
       }
     } catch {}
 
@@ -173,7 +162,7 @@ export const config = {
   name: 'Mangalek',
   pkg: 'ma.autakimi.extension.ar.mangalek',
   lang: 'ar',
-  version: '0.0.7',
+  version: '0.0.8',
   status: 'partial',
   nsfw: 0,
   sources: [
