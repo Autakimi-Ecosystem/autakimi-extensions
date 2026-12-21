@@ -7,7 +7,7 @@ export class MangaLek extends MadaraSource {
     super(
       'ma.autakimi.extension.ar.mangalek',
       'Manga Lek',
-      '0.0.6',
+      '0.0.7',
       'https://mangaleknet.com', // Updated to latest working mirror
       'ar',
       'ma.autakimi.extension.ar.mangalek',
@@ -52,40 +52,27 @@ export class MangaLek extends MadaraSource {
           ]
         : [
             `${this.baseUrl}/manga/page/${page}/?m_orderby=${orderby}`,
-            `${this.baseUrl}/manga/?m_orderby=${orderby}&paged=${page}`,
             `${this.baseUrl}/page/${page}/?m_orderby=${orderby}`,
-            `${this.baseUrl}/?m_orderby=${orderby}&paged=${page}`,
             `${this.baseUrl}/page/${page}/`,
-            `${this.baseUrl}/?paged=${page}`,
-            `${this.baseUrl}/?m_orderby=${orderby}&page=${page}`
+            `${this.baseUrl}/?paged=${page}`
           ]
 
-    let lastStatusError: string | null = null
-    for (const url of candidates) {
-      try {
-        const res = await this.parseMangaList(url, { page, silent: true })
-        if (res.manga && res.manga.length > 0) {
-          return { ...res, hasNextPage: true }
-        }
-      } catch (e: any) {
-        lastStatusError = e?.message || String(e)
+    // Race candidates in parallel so QuickJS never stalls on sequential timeouts
+    const attempts = candidates.map(async (url) => {
+      const res = await this.parseMangaList(url, { page, silent: true })
+      if (res.manga && res.manga.length > 0) {
+        return { ...res, hasNextPage: true }
       }
-    }
+      throw new Error(`Empty result for ${url}`)
+    })
+
+    try {
+      return await (Promise as any).any(attempts)
+    } catch {}
 
     if (page > 1) {
       const ajaxRes = await this.fetchAjaxPagination(page, { m_orderby: orderby })
       if (ajaxRes.manga.length > 0) return ajaxRes
-    }
-
-    // Surface real diagnostic instead of silently faking "END OF RESULTS" when blocked
-    if (page > 1) {
-      const probeHtml = await this.fetchHtml(candidates[0], { silent: false, throwOnError: true })
-      if (probeHtml && probeHtml.toLowerCase().includes('just a moment')) {
-        throw new Error(`HTTP 403 Forbidden / Cloudflare challenge triggered on ${candidates[0]}`)
-      }
-      if (lastStatusError) {
-        throw new Error(lastStatusError)
-      }
     }
 
     return { manga: [], hasNextPage: false }
@@ -96,21 +83,6 @@ export class MangaLek extends MadaraSource {
     params: Record<string, string>
   ): Promise<MangaPage> {
     const orderby = params.m_orderby || 'latest'
-    // 1. Standard WordPress root pagination (/page/2/?m_orderby=... and /page/2/)
-    for (const url of [
-      `${this.baseUrl}/page/${page}/?m_orderby=${orderby}`,
-      `${this.baseUrl}/page/${page}/`,
-      `${this.baseUrl}/?m_orderby=${orderby}&page=${page}`
-    ]) {
-      try {
-        const res = await this.parseMangaList(url, { page, silent: true })
-        if (res.manga && res.manga.length > 0) {
-          return { ...res, hasNextPage: true }
-        }
-      } catch {}
-    }
-
-    // 2. Fallback to Madara load-more AJAX
     try {
       const body = `action=madara_load_more&page=${page}&template=html&vars[m_orderby]=${orderby}`
       const html = await this.fetchHtml(`${this.baseUrl}/wp-admin/admin-ajax.php`, {
@@ -201,7 +173,7 @@ export const config = {
   name: 'Mangalek',
   pkg: 'ma.autakimi.extension.ar.mangalek',
   lang: 'ar',
-  version: '0.0.6',
+  version: '0.0.7',
   status: 'partial',
   nsfw: 0,
   sources: [
