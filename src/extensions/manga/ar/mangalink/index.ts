@@ -1,12 +1,13 @@
 import { MadaraSource } from '../../../../base/MadaraSource'
 import type { MangaPage } from '../../../../types'
+import * as cheerio from 'cheerio'
 
 export class MangaLink extends MadaraSource {
   constructor() {
     super(
       'ma.autakimi.extension.ar.mangalink',
       'Mangalink',
-      '0.0.5',
+      '0.0.6',
       'https://link-manga.net',
       'ar',
       'ma.autakimi.extension.ar.mangalink',
@@ -42,25 +43,42 @@ export class MangaLink extends MadaraSource {
   }
 
   private async fetchMangaListByOrder(orderby: string, page: number): Promise<MangaPage> {
-    const candidates =
-      page === 1
-        ? [
-            `${this.baseUrl}/manga/?m_orderby=${orderby}`,
-            `${this.baseUrl}/?m_orderby=${orderby}`,
-            this.baseUrl
-          ]
-        : [
-            `${this.baseUrl}/manga/page/${page}/?m_orderby=${orderby}`,
-            `${this.baseUrl}/page/${page}/?m_orderby=${orderby}`,
-            `${this.baseUrl}/page/${page}/`
-          ]
+    // 1. Primary: Madara admin-ajax.php endpoint (bypasses Cloudflare 403 and supports infinite pagination)
+    const sortQuery =
+      orderby === 'views'
+        ? 'vars[orderby]=meta_value_num&vars[meta_key]=_wp_manga_views'
+        : orderby === 'trending'
+          ? 'vars[orderby]=meta_value_num&vars[meta_key]=_wp_manga_day_views_value'
+          : orderby === 'new-manga' || orderby === 'new'
+            ? 'vars[orderby]=date'
+            : 'vars[orderby]=meta_value_num&vars[meta_key]=_latest_update'
 
-    for (const url of candidates) {
-      const res = await this.parseMangaList(url, { page, silent: true })
+    try {
+      const body = `action=madara_load_more&page=${Math.max(0, page - 1)}&template=madara-core/content/content-archive&vars[post_type]=wp-manga&vars[posts_per_page]=20&vars[paged]=${page}&vars[order]=desc&${sortQuery}`
+      const html = await this.fetchHtml(`${this.baseUrl}/wp-admin/admin-ajax.php`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+          'X-Requested-With': 'XMLHttpRequest',
+          Referer: `${this.baseUrl}/`
+        },
+        body,
+        silent: true
+      })
+      if (html) {
+        const $ = cheerio.load(html)
+        const manga = (this as any).parseMangaItems($)
+        if (manga.length > 0) return { manga, hasNextPage: manga.length >= 10 }
+      }
+    } catch {}
+
+    // 2. Fallback: root HTML for page 1 only
+    if (page === 1) {
+      const res = await this.parseMangaList(this.baseUrl, { page: 1, silent: true })
       if (res.manga.length > 0) return { ...res, hasNextPage: true }
     }
 
-    return orderby === 'latest' ? super.fetchLatest(page) : super.fetchPopular(page)
+    return { manga: [], hasNextPage: false }
   }
 }
 
@@ -68,7 +86,7 @@ export const config = {
   name: 'Mangalink',
   pkg: 'ma.autakimi.extension.ar.mangalink',
   lang: 'ar',
-  version: '0.0.5',
+  version: '0.0.6',
   status: 'partial',
   nsfw: 0,
   baseClass: 'Native',
