@@ -160,6 +160,24 @@
     "isFullySupported": false
   },
   {
+    "name": "Arena Scans",
+    "pkg": "ma.autakimi.extension.en.arenascans",
+    "lang": "en",
+    "version": "0.0.1",
+    "status": "supported",
+    "nsfw": 0,
+    "baseClass": "Native",
+    "sources": [
+      {
+        "name": "Arena Scans",
+        "lang": "en",
+        "id": "ma.autakimi.extension.en.arenascans",
+        "baseUrl": "https://arenascans.org"
+      }
+    ],
+    "isFullySupported": true
+  },
+  {
     "name": "Armageddon",
     "pkg": "ma.autakimi.extension.en.armageddon",
     "lang": "en",

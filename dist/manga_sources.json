@@ -1694,6 +1694,16 @@
       "isFullySupported": false
     },
     {
+      "id": "ma.autakimi.extension.en.arenascans",
+      "name": "Arena Scans",
+      "url": "https://arenascans.org",
+      "icon": "autakimi-cache://local-icon/ma.autakimi.extension.en.arenascans.png",
+      "nsfw": false,
+      "language": "en",
+      "status": "supported",
+      "isFullySupported": true
+    },
+    {
       "id": "ma.autakimi.extension.en.armageddon",
       "name": "Armageddon",
       "url": "https://www.silentquill.net",
