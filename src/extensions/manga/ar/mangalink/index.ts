@@ -7,7 +7,7 @@ export class MangaLink extends MadaraSource {
     super(
       'ma.autakimi.extension.ar.mangalink',
       'Mangalink',
-      '0.0.6',
+      '0.0.7',
       'https://link-manga.net',
       'ar',
       'ma.autakimi.extension.ar.mangalink',
@@ -67,7 +67,12 @@ export class MangaLink extends MadaraSource {
       })
       if (html) {
         const $ = cheerio.load(html)
-        const manga = (this as any).parseMangaItems($)
+        const manga = (this as any).parseMangaItems($).map((item: any) => ({
+          ...item,
+          coverUrl: item.coverUrl
+            ? item.coverUrl.replace(/-\d+x\d+(?=\.(?:jpe?g|png|webp)(?:\?.*)?$)/i, '')
+            : item.coverUrl
+        }))
         if (manga.length > 0) return { manga, hasNextPage: manga.length >= 10 }
       }
     } catch {}
@@ -86,7 +91,7 @@ export const config = {
   name: 'Mangalink',
   pkg: 'ma.autakimi.extension.ar.mangalink',
   lang: 'ar',
-  version: '0.0.6',
+  version: '0.0.7',
   status: 'partial',
   nsfw: 0,
   baseClass: 'Native',

@@ -7,7 +7,7 @@ export class MangaLek extends MadaraSource {
     super(
       'ma.autakimi.extension.ar.mangalek',
       'Manga Lek',
-      '0.0.8',
+      '0.0.9',
       'https://mangaleknet.com', // Updated to latest working mirror
       'ar',
       'ma.autakimi.extension.ar.mangalek',
@@ -84,7 +84,12 @@ export class MangaLek extends MadaraSource {
       })
       if (html) {
         const $ = cheerio.load(html)
-        const manga = (this as any).parseMangaItems($)
+        const manga = (this as any).parseMangaItems($).map((item: Manga) => ({
+          ...item,
+          coverUrl: item.coverUrl
+            ? item.coverUrl.replace(/-\d+x\d+(?=\.(?:jpe?g|png|webp)(?:\?.*)?$)/i, '')
+            : item.coverUrl
+        }))
         return { manga, hasNextPage: manga.length >= 10 }
       }
     } catch {}
@@ -162,7 +167,7 @@ export const config = {
   name: 'Mangalek',
   pkg: 'ma.autakimi.extension.ar.mangalek',
   lang: 'ar',
-  version: '0.0.8',
+  version: '0.0.9',
   status: 'partial',
   nsfw: 0,
   sources: [
