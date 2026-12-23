@@ -10,7 +10,7 @@ export class Anime4UpSource extends AnimeSource {
     super(
       'ma.autakimi.extension.ar.anime4up',
       'Anime4Up',
-      '0.0.3',
+      '0.0.4',
       'https://anime4up.quest',
       'ar',
       'ma.autakimi.extension.ar.anime4up',
@@ -106,7 +106,7 @@ export class Anime4UpSource extends AnimeSource {
   // ─── Details ─────────────────────────────────────────────────────────────────
 
   async fetchMangaDetails(manga: Manga): Promise<Manga> {
-    let url = manga.url
+    let url = manga.url || ''
     if (url.includes('anime4up.') && !url.startsWith(this.baseUrl)) {
       url = url.replace(/^https?:\/\/[^/]+/, this.baseUrl)
     }
@@ -130,7 +130,8 @@ export class Anime4UpSource extends AnimeSource {
       $('.anime-poster img').attr('src') ||
       $('.anime-poster img').attr('data-src') ||
       $('div.poster img').attr('src') ||
-      manga.coverUrl
+      manga.coverUrl ||
+      ''
 
     if (coverUrl.startsWith('/')) {
       coverUrl = `${this.baseUrl}${coverUrl}`
@@ -145,7 +146,8 @@ export class Anime4UpSource extends AnimeSource {
     let status =
       $('.anime-info-item:contains("حالة الأنمي")').text().replace('حالة الأنمي', '').trim() ||
       $('p:contains("حالة")').text().trim() ||
-      manga.status
+      manga.status ||
+      ''
 
     if (status.includes('مكتمل')) status = 'Completed'
     else if (status.includes('مستمر')) status = 'Ongoing'
@@ -340,7 +342,7 @@ export const config = {
   pkg: 'ma.autakimi.extension.ar.anime4up',
   lang: 'ar',
   type: 'anime',
-  version: '0.0.3',
+  version: '0.0.4',
   status: 'supported',
   baseClass: 'Native',
   sources: [{ name: 'Anime4Up', id: 'anime4up', baseUrl: 'https://anime4up.quest' }]
