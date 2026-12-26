@@ -86,7 +86,7 @@ describe('Native Sources Integration Tests', () => {
   it('WitAnimeSource - should initialize and have correct configuration', () => {
     const source = new WitAnimeSource()
     expect(source.id).toBe('ma.autakimi.extension.ar.witanime')
-    expect(source.version).toBe('0.0.2')
+    expect(source.version).toBe('0.0.3')
     expect(source.baseUrl).toBe('https://witanime.site')
     expect(source.lang).toBe('ar')
     expect(source.mediaType).toBe('anime')
