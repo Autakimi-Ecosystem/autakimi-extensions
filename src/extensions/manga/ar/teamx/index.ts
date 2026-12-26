@@ -7,7 +7,7 @@ export class TeamX extends MadaraSource {
     super(
       'ma.autakimi.extension.ar.teamx',
       'Team X',
-      '0.0.2',
+      '0.0.3',
       'https://fareeqx.com',
       'ar',
       'ma.autakimi.extension.ar.teamx',
@@ -32,6 +32,25 @@ export class TeamX extends MadaraSource {
     return this.parseOlympusMangaList(url)
   }
 
+  private extractCoverUrl(imgEl: cheerio.Cheerio<any>): string {
+    const candidates = [
+      imgEl.attr('data-src'),
+      imgEl.attr('data-lazy-src'),
+      imgEl.attr('data-original'),
+      imgEl.attr('data-srcset')?.split(',')[0]?.trim().split(/\s+/)[0],
+      imgEl.attr('srcset')?.split(',')[0]?.trim().split(/\s+/)[0],
+      imgEl.attr('src')
+    ]
+    for (const raw of candidates) {
+      const value = raw?.trim()
+      if (!value || value.startsWith('data:image/')) continue
+      if (value.startsWith('//')) return `https:${value}`
+      if (value.startsWith('/')) return `${this.baseUrl}${value}`
+      return value
+    }
+    return ''
+  }
+
   private async parseOlympusMangaList(url: string): Promise<MangaPage> {
     const html = await this.fetchHtml(url)
     if (!html) return { manga: [], hasNextPage: false }
@@ -45,7 +64,7 @@ export class TeamX extends MadaraSource {
       if (link) {
         const id = link.trim()
         const title = a.find('.tt').text().trim() || a.attr('title') || ''
-        const cover = $(el).find('img').attr('src') || ''
+        const cover = this.extractCoverUrl($(el).find('img').first())
         const statusStr = $(el).find('.status').text().trim() || 'Ongoing'
 
         let status = 'Ongoing'
@@ -82,10 +101,12 @@ export class TeamX extends MadaraSource {
     // Find highest rez cover in the post
     let coverUrl = manga.coverUrl
     $('img').each((_, el) => {
-      const src = $(el).attr('src')
-      if (src && src.includes('images/manga') && !coverUrl) {
+      const src = this.extractCoverUrl($(el))
+      if (src && src.includes('images/manga')) {
         coverUrl = src
+        return false
       }
+      return undefined
     })
 
     const description =
@@ -217,7 +238,7 @@ export const config = {
   name: 'Team X',
   pkg: 'ma.autakimi.extension.ar.teamx',
   lang: 'ar',
-  version: '0.0.2',
+  version: '0.0.3',
   status: 'supported',
   nsfw: 0,
   sources: [
