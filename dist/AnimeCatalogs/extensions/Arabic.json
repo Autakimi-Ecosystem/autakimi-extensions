@@ -21,8 +21,8 @@
     "pkg": "ma.autakimi.extension.ar.okanime",
     "lang": "ar",
     "type": "anime",
-    "version": "0.0.1",
-    "status": "supported",
+    "version": "0.0.2",
+    "status": "broken",
     "baseClass": "Native",
     "sources": [
       {
@@ -31,7 +31,7 @@
         "baseUrl": "https://ww3.okanime.xyz"
       }
     ],
-    "isFullySupported": true
+    "isFullySupported": false
   },
   {
     "name": "RistoAnime",
@@ -72,8 +72,8 @@
     "pkg": "ma.autakimi.extension.ar.witanime",
     "lang": "ar",
     "type": "anime",
-    "version": "0.0.2",
-    "status": "wip",
+    "version": "0.0.3",
+    "status": "partial",
     "baseClass": "Native",
     "sources": [
       {
