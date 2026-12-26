@@ -721,7 +721,7 @@
     "name": "Team X",
     "pkg": "ma.autakimi.extension.ar.teamx",
     "lang": "ar",
-    "version": "0.0.2",
+    "version": "0.0.3",
     "status": "supported",
     "nsfw": 0,
     "sources": [
