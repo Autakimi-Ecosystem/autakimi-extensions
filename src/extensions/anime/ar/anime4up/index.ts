@@ -10,7 +10,7 @@ export class Anime4UpSource extends AnimeSource {
     super(
       'ma.autakimi.extension.ar.anime4up',
       'Anime4Up',
-      '0.0.4',
+      '0.0.5',
       'https://anime4up.quest',
       'ar',
       'ma.autakimi.extension.ar.anime4up',
@@ -300,17 +300,17 @@ export class Anime4UpSource extends AnimeSource {
       servers.push({ name: 'Web View Player', url: episodeUrl })
     }
 
-    const enhancedServers: StreamingServer[] = []
-    for (const s of servers) {
-      const direct = await this.resolveDirectStream(s.url)
-      if (direct) {
-        enhancedServers.push({
-          name: `${s.name} ⚡ Direct`,
-          url: direct.url,
-          type: direct.type as any,
-          headers: direct.headers
-        })
-      } else {
+    const enhancedServers: StreamingServer[] = await Promise.all(
+      servers.map(async (s): Promise<StreamingServer> => {
+        const direct = await this.resolveDirectStream(s.url)
+        if (direct) {
+          return {
+            name: `${s.name} ⚡ Direct`,
+            url: direct.url,
+            type: direct.type as any,
+            headers: direct.headers
+          }
+        }
         let fallbackUrl = s.url
         if (s.url.includes('player.php?url=')) {
           try {
@@ -319,12 +319,12 @@ export class Anime4UpSource extends AnimeSource {
             if (inner) fallbackUrl = inner
           } catch {}
         }
-        enhancedServers.push({
+        return {
           name: s.name,
           url: fallbackUrl
-        })
-      }
-    }
+        }
+      })
+    )
 
     // Prioritize direct native servers first so user gets instant ad-free native playback
     enhancedServers.sort((a, b) => {
@@ -342,7 +342,7 @@ export const config = {
   pkg: 'ma.autakimi.extension.ar.anime4up',
   lang: 'ar',
   type: 'anime',
-  version: '0.0.4',
+  version: '0.0.5',
   status: 'supported',
   baseClass: 'Native',
   sources: [{ name: 'Anime4Up', id: 'anime4up', baseUrl: 'https://anime4up.quest' }]

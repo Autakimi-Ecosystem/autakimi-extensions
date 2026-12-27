@@ -18,7 +18,7 @@ export class ShahiidAnimeSource extends AnimeSource {
     super(
       'ma.autakimi.extension.ar.shahiidanime',
       'Shahiid Anime',
-      '0.0.6',
+      '0.0.7',
       'https://shahiid-anime.net',
       'ar',
       'ma.autakimi.extension.ar.shahiidanime',
@@ -445,23 +445,23 @@ export class ShahiidAnimeSource extends AnimeSource {
       filteredServers.push({ name: 'Web View Player', url: episodeUrl })
     }
 
-    const enhancedServers: StreamingServer[] = []
-    for (const s of filteredServers) {
-      const direct = await this.resolveDirectStream(s.url)
-      if (direct) {
-        enhancedServers.push({
-          name: `${s.name} ⚡ Direct`,
-          url: direct.url,
-          type: direct.type as any,
-          headers: direct.headers
-        })
-      } else {
-        enhancedServers.push({
+    const enhancedServers: StreamingServer[] = await Promise.all(
+      filteredServers.map(async (s): Promise<StreamingServer> => {
+        const direct = await this.resolveDirectStream(s.url)
+        if (direct) {
+          return {
+            name: `${s.name} ⚡ Direct`,
+            url: direct.url,
+            type: direct.type as any,
+            headers: direct.headers
+          }
+        }
+        return {
           name: s.name,
           url: s.url
-        })
-      }
-    }
+        }
+      })
+    )
 
     enhancedServers.sort((a, b) => {
       const aDirect = a.type === 'hls' || a.type === 'mp4' ? 1 : 0
@@ -544,7 +544,7 @@ export const config = {
   pkg: 'ma.autakimi.extension.ar.shahiidanime',
   lang: 'ar',
   type: 'anime',
-  version: '0.0.6',
+  version: '0.0.7',
   status: 'supported',
   baseClass: 'Native',
   sources: [{ name: 'Shahiid Anime', id: '67890', baseUrl: 'https://shahiid-anime.net' }]

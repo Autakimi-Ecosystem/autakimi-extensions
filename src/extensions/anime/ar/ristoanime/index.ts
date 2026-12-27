@@ -10,7 +10,7 @@ export class RistoAnimeSource extends AnimeSource {
     super(
       'ma.autakimi.extension.ar.ristoanime',
       'RistoAnime',
-      '0.0.7',
+      '0.0.8',
       'https://ristoanime.cc',
       'ar',
       'ma.autakimi.extension.ar.ristoanime',
@@ -414,20 +414,20 @@ export class RistoAnimeSource extends AnimeSource {
     if (!html) {
       const epHtml = await this.fetchHtml(episodeUrl)
       const rawServers = epHtml ? this._extractIframes(epHtml) : []
-      const servers: any[] = []
-      for (const s of rawServers) {
-        const direct = await this.resolveDirectStream(s.url)
-        if (direct) {
-          servers.push({
-            name: `${s.name} ⚡ Direct`,
-            url: direct.url,
-            type: direct.type,
-            headers: direct.headers
-          })
-        } else {
-          servers.push(s)
-        }
-      }
+      const servers = await Promise.all(
+        rawServers.map(async (s) => {
+          const direct = await this.resolveDirectStream(s.url)
+          if (direct) {
+            return {
+              name: `${s.name} ⚡ Direct`,
+              url: direct.url,
+              type: direct.type,
+              headers: direct.headers
+            }
+          }
+          return s
+        })
+      )
       return {
         urls: servers,
         debug: { ...debugInfo, fallbackUrl: episodeUrl, fallbackHtmlLength: epHtml?.length || 0 }
@@ -435,20 +435,20 @@ export class RistoAnimeSource extends AnimeSource {
     }
 
     const rawServers = this._extractIframes(html)
-    const servers: any[] = []
-    for (const s of rawServers) {
-      const direct = await this.resolveDirectStream(s.url)
-      if (direct) {
-        servers.push({
-          name: `${s.name} ⚡ Direct`,
-          url: direct.url,
-          type: direct.type,
-          headers: direct.headers
-        })
-      } else {
-        servers.push(s)
-      }
-    }
+    const servers = await Promise.all(
+      rawServers.map(async (s) => {
+        const direct = await this.resolveDirectStream(s.url)
+        if (direct) {
+          return {
+            name: `${s.name} ⚡ Direct`,
+            url: direct.url,
+            type: direct.type,
+            headers: direct.headers
+          }
+        }
+        return s
+      })
+    )
 
     return {
       urls: servers,
@@ -565,7 +565,7 @@ export const config = {
   pkg: 'ma.autakimi.extension.ar.ristoanime',
   lang: 'ar',
   type: 'anime',
-  version: '0.0.7',
+  version: '0.0.8',
   status: 'supported',
   baseClass: 'Native',
   sources: [{ name: 'RistoAnime', id: '12345', baseUrl: 'https://ristoanime.cc' }]

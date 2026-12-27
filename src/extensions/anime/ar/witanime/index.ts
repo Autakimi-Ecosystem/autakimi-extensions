@@ -10,7 +10,7 @@ export class WitAnimeSource extends AnimeSource {
     super(
       'ma.autakimi.extension.ar.witanime',
       'WitAnime',
-      '0.0.3',
+      '0.0.4',
       'https://witanime.site',
       'ar',
       'ma.autakimi.extension.ar.witanime',
@@ -243,10 +243,16 @@ export class WitAnimeSource extends AnimeSource {
             return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib)
           })
 
+          const tasks: Array<{ q: string; p: any }> = []
           for (const q of qualities) {
             const list = players[q] || []
             for (const p of list) {
-              if (!p.token) continue
+              if (p?.token) tasks.push({ q, p })
+            }
+          }
+
+          const resolvedList = await Promise.all(
+            tasks.map(async ({ q, p }) => {
               const label = (p.label || 'Player').trim()
               const gateUrl = `${this.baseUrl}/watch/stream-gate/${p.token}`
 
@@ -291,15 +297,19 @@ export class WitAnimeSource extends AnimeSource {
                 // If direct resolution fails, keep gateUrl as embed target
               }
 
-              if (!seenUrls.has(targetUrl)) {
-                seenUrls.add(targetUrl)
-                servers.push({
-                  name: `[${q}] ${label.toUpperCase()}${targetType !== 'embed' ? ' ⚡ Direct' : ''}`,
-                  url: targetUrl,
-                  type: targetType,
-                  headers: targetHeaders || { Referer: episodeUrl }
-                })
+              return {
+                name: `[${q}] ${label.toUpperCase()}${targetType !== 'embed' ? ' ⚡ Direct' : ''}`,
+                url: targetUrl,
+                type: targetType,
+                headers: targetHeaders || { Referer: episodeUrl }
               }
+            })
+          )
+
+          for (const srv of resolvedList) {
+            if (!seenUrls.has(srv.url)) {
+              seenUrls.add(srv.url)
+              servers.push(srv)
             }
           }
         }
@@ -350,7 +360,7 @@ export const config = {
   pkg: 'ma.autakimi.extension.ar.witanime',
   lang: 'ar',
   type: 'anime',
-  version: '0.0.3',
+  version: '0.0.4',
   status: 'partial',
   baseClass: 'Native',
   sources: [{ name: 'WitAnime', id: 'witanime', baseUrl: 'https://witanime.site' }]
