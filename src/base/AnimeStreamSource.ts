@@ -218,6 +218,29 @@ export class AnimeStreamSource extends AnimeSource {
       })
     }
 
-    return servers
+    const enhancedServers: StreamingServer[] = await Promise.all(
+      servers.map(async (s): Promise<StreamingServer> => {
+        const direct = await this.resolveDirectStream(s.url)
+        if (direct) {
+          return {
+            name: `${s.name} ⚡ Direct`,
+            url: direct.url,
+            quality: s.quality || 'Auto',
+            type: direct.type as any,
+            isDirect: true,
+            headers: direct.headers || s.headers
+          }
+        }
+        return s
+      })
+    )
+
+    enhancedServers.sort((a, b) => {
+      const aDirect = a.type === 'hls' || a.type === 'mp4' ? 1 : 0
+      const bDirect = b.type === 'hls' || b.type === 'mp4' ? 1 : 0
+      return bDirect - aDirect
+    })
+
+    return enhancedServers
   }
 }
