@@ -194,12 +194,31 @@ export abstract class AnimeSource implements ISourceAdapter {
         const cleanUrl = cleanEmbedUrl.replace(/\.html$/, '')
         const html = await this.fetchHtml(cleanUrl, { headers: refHeader })
         if (html) {
+          const lowerHtml = html.toLowerCase()
+          const isUnavailable =
+            lowerHtml.includes('temporarily unavailable') ||
+            lowerHtml.includes('video not found') ||
+            lowerHtml.includes('has been deleted') ||
+            lowerHtml.includes('has been removed') ||
+            lowerHtml.includes('file was deleted') ||
+            lowerHtml.includes('error_video')
+          if (isUnavailable) {
+            return null
+          }
           const mp4Match =
             html.match(
               /(https?:\/\/videos\d*\.sendvid\.com\/[^"'\s]+\.mp4(?:\?[^"'\s]*)?)(?=["'\s<>)]|$)/i
             ) || html.match(/(https?:\/\/[^"'\s]+\.mp4(?:\?[^"'\s]*)?)(?=["'\s<>)]|$)/i)
           if (mp4Match) {
-            return { url: mp4Match[1], type: 'mp4' }
+            const mp4Url = mp4Match[1]
+            if (
+              /(?:unavailable|not_available|placeholder|error\.mp4|deleted\.mp4|removed\.mp4)/i.test(
+                mp4Url
+              )
+            ) {
+              return null
+            }
+            return { url: mp4Url, type: 'mp4' }
           }
         }
       }
@@ -229,11 +248,62 @@ export abstract class AnimeSource implements ISourceAdapter {
           if (redirectMatch) {
             return this.resolveDirectStream(redirectMatch[1])
           }
+          // Modern VOE obfuscated <script type="application/json">["..."]</script> payload
+          const jsonScriptMatch = html.match(
+            /<script[^>]+type=["']application\/json["'][^>]*>\s*(\["[^"]+"\])\s*<\/script>/i
+          )
+          if (jsonScriptMatch) {
+            try {
+              const arr = JSON.parse(jsonScriptMatch[1])
+              if (Array.isArray(arr) && typeof arr[0] === 'string') {
+                // Step 1: ROT13
+                let step = arr[0].replace(/[a-zA-Z]/g, (c) => {
+                  const base = c <= 'Z' ? 65 : 97
+                  return String.fromCharCode(((c.charCodeAt(0) - base + 13) % 26) + base)
+                })
+                // Step 2: Strip junk delimiter tokens
+                for (const tok of ['@$', '^^', '~@', '%?', '*~', '!!', '#&']) {
+                  step = step.split(tok).join('')
+                }
+                // Step 3: Base64 decode -> shift char codes by -3 -> reverse -> Base64 decode
+                const b64Decode = (v: string): string =>
+                  typeof atob === 'function' ? atob(v) : Buffer.from(v, 'base64').toString('utf8')
+                step = b64Decode(step)
+                step = Array.from(step, (ch) => String.fromCharCode(ch.charCodeAt(0) - 3)).join('')
+                step = step.split('').reverse().join('')
+                const parsed = JSON.parse(b64Decode(step))
+                const streamUrl = parsed?.source || parsed?.hls || parsed?.direct_access_url
+                if (typeof streamUrl === 'string' && streamUrl.startsWith('http')) {
+                  return {
+                    url: streamUrl,
+                    type: streamUrl.includes('.mp4') ? 'mp4' : 'hls',
+                    headers: { Referer: embedOrigin || cleanEmbedUrl }
+                  }
+                }
+              }
+            } catch {}
+          }
+          // Legacy plain/base64 hls source fallback
           const m3u8Match =
             html.match(/(https?:\/\/[^"'\s]+\.m3u8[^"'\s]*)/) ||
             html.match(/['"]hls['"]\s*:\s*['"]([^'"]+)['"]/)
           if (m3u8Match) {
-            return { url: m3u8Match[1], type: 'hls', headers: { Referer: cleanEmbedUrl } }
+            let candidate = m3u8Match[1]
+            if (!candidate.startsWith('http')) {
+              try {
+                candidate =
+                  typeof atob === 'function'
+                    ? atob(candidate)
+                    : Buffer.from(candidate, 'base64').toString('utf8')
+              } catch {}
+            }
+            if (candidate.startsWith('http')) {
+              return {
+                url: candidate,
+                type: 'hls',
+                headers: { Referer: embedOrigin || cleanEmbedUrl }
+              }
+            }
           }
         }
       }
