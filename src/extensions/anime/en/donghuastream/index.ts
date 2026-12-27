@@ -5,7 +5,7 @@ export class DonghuaStreamSource extends AnimeStreamSource {
     super(
       'ma.autakimi.extension.en.donghuastream',
       'DonghuaStream',
-      '0.0.2',
+      '0.0.3',
       'https://donghuastream.org',
       'en',
       'ma.autakimi.extension.en.donghuastream',
@@ -18,7 +18,7 @@ export const config = {
   name: 'DonghuaStream',
   pkg: 'ma.autakimi.extension.en.donghuastream',
   lang: 'en',
-  version: '0.0.2',
+  version: '0.0.3',
   status: 'supported',
   nsfw: 0,
   mediaType: 'anime',
