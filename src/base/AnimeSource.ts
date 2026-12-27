@@ -39,7 +39,30 @@ export abstract class AnimeSource implements ISourceAdapter {
   }
 
   /**
-   * Helper to resolve common third-party embeds (Vidmoly, Uqload, Mp4Upload, Sendvid, etc.)
+   * Unpacks Dean Edwards `eval(function(p,a,c,k,e,d){...})` packed JavaScript blocks.
+   */
+  protected unpackPacker(html: string): string {
+    const pMatch = html.match(
+      /eval\(function\(p,a,c,k,e,d\)\{[\s\S]*?\}\('([\s\S]*?)',(\d+),(\d+),'([\s\S]*?)'\.split\('\|'\)/
+    )
+    if (!pMatch) return ''
+    let p = pMatch[1]
+    const a = parseInt(pMatch[2], 10)
+    let c = parseInt(pMatch[3], 10)
+    const k = pMatch[4].split('|')
+    if (!a || !c) return ''
+    while (c--) {
+      if (k[c]) {
+        p = p.replace(new RegExp('\\b' + c.toString(a) + '\\b', 'g'), k[c])
+      }
+    }
+    return p
+  }
+
+  /**
+   * Helper to resolve common third-party embeds (Vidmoly, Uqload, Mp4Upload, Sendvid,
+   * StreamWish/VidHide/EarnVids/Filelions, Filemoon, DoodStream, Sibnet, Videa,
+   * Streamtape, Dailymotion, Rumble, YourUpload, VOE, Ok.ru, etc.)
    * into direct HLS (.m3u8) or direct video (.mp4) streams for native playback.
    */
   public async resolveDirectStream(
@@ -111,7 +134,7 @@ export abstract class AnimeSource implements ISourceAdapter {
             return {
               url: m3u8Match[1],
               type: 'hls',
-              headers: { Referer: 'https://vidmoly.to/' }
+              headers: { Referer: embedOrigin || 'https://vidmoly.to/' }
             }
           }
         }
@@ -124,7 +147,8 @@ export abstract class AnimeSource implements ISourceAdapter {
           cleanEmbedUrl.match(/\/([a-zA-Z0-9]+)(?:\?|\.html|$)/)
         if (codeMatch) {
           const code = codeMatch[1]
-          const postUrl = 'https://uqload.vc/dl'
+          const postOrigin = embedOrigin ? embedOrigin.replace(/\/$/, '') : 'https://uqload.vc'
+          const postUrl = `${postOrigin}/dl`
           const html = await this.fetchHtml(postUrl, {
             method: 'POST',
             headers: {
@@ -134,24 +158,13 @@ export abstract class AnimeSource implements ISourceAdapter {
             body: `op=embed&file_code=${code}&auto=1&referer=`
           } as any)
           if (html) {
-            const pMatch = html.match(
-              /eval\(function\(p,a,c,k,e,d\)\{[\s\S]*?\}\('(.*?)',(\d+),(\d+),'(.*?)'\.split\('\|'\)/
-            )
-            if (pMatch) {
-              let p = pMatch[1]
-              const a = parseInt(pMatch[2], 10)
-              let c = parseInt(pMatch[3], 10)
-              const k = pMatch[4].split('|')
-              while (c--) {
-                if (k[c]) p = p.replace(new RegExp('\\b' + c.toString(a) + '\\b', 'g'), k[c])
-              }
-              const m3u8 = p.match(/https?:\/\/[^"'\s]+\.m3u8[^"'\s]*/)
-              if (m3u8) {
-                return {
-                  url: m3u8[0],
-                  type: 'hls',
-                  headers: { Referer: 'https://uqload.vc/' }
-                }
+            const unpacked = this.unpackPacker(html)
+            const m3u8 = (unpacked || html).match(/https?:\/\/[^"'\s]+\.m3u8[^"'\s]*/)
+            if (m3u8) {
+              return {
+                url: m3u8[0],
+                type: 'hls',
+                headers: { Referer: embedOrigin || 'https://uqload.vc/' }
               }
             }
           }
@@ -268,6 +281,200 @@ export abstract class AnimeSource implements ISourceAdapter {
                 }
               }
             } catch {}
+          }
+        }
+      }
+
+      // 8. StreamWish / VidHide / EarnVids / Filelions / Smoothpre / Swiftplayers / Filemoon (.m3u8)
+      if (
+        /(?:streamwish|vidhide|earnvids|filelions|smoothpre|swiftplayers|filemoon|moonmov|wishfast|awish|dwish|sfastwish|flaswish|cdnwish|movhide|dintezuvio)/i.test(
+          lower
+        )
+      ) {
+        const html = await this.fetchHtml(embedUrl, { headers: refHeader })
+        if (html) {
+          const unpacked = this.unpackPacker(html)
+          const hay = unpacked ? `${unpacked}\n${html}` : html
+          const m3u8Match =
+            hay.match(/sources\s*:\s*\[\{\s*file\s*:\s*['"]([^'"]+\.m3u8[^'"]*)['"]/i) ||
+            hay.match(/['"]hls\d*['"]\s*:\s*['"](https?:\/\/[^'"]+\.m3u8[^'"]*)['"]/i) ||
+            hay.match(/file\s*:\s*['"](https?:\/\/[^'"]+\.m3u8[^'"]*)['"]/i) ||
+            hay.match(/(https?:\/\/[^"'\s]+\.m3u8[^"'\s]*)/i)
+          if (m3u8Match) {
+            return {
+              url: m3u8Match[1],
+              type: 'hls',
+              headers: { Referer: embedOrigin || cleanEmbedUrl }
+            }
+          }
+        }
+      }
+
+      // 9. DoodStream (dood.*, d000d.*, ds2play.*, doods.*) (.mp4)
+      if (/(?:dood|d000d|ds2play|doods)\./i.test(lower) || lower.includes('doodstream')) {
+        const html = await this.fetchHtml(embedUrl, { headers: refHeader })
+        if (html) {
+          const passMatch = html.match(/\/pass_md5\/[^'"\s]+/)
+          const tokenMatch = html.match(/[?&]token=([a-zA-Z0-9_-]+)/)
+          if (passMatch && embedOrigin) {
+            const origin = embedOrigin.replace(/\/$/, '')
+            const baseStream = await this.fetchHtml(`${origin}${passMatch[0]}`, {
+              headers: { Referer: embedUrl }
+            })
+            if (baseStream && baseStream.startsWith('http')) {
+              const rand = 'autakimi01'
+              const token = tokenMatch ? tokenMatch[1] : passMatch[0].split('/').pop() || ''
+              return {
+                url: `${baseStream.trim()}${rand}?token=${token}&expiry=${Date.now()}`,
+                type: 'mp4',
+                headers: { Referer: embedOrigin }
+              }
+            }
+          }
+        }
+      }
+
+      // 10. Sibnet (video.sibnet.ru) (.mp4)
+      if (lower.includes('sibnet.ru')) {
+        const html = await this.fetchHtml(embedUrl, { headers: refHeader })
+        if (html) {
+          const srcMatch = html.match(/player\.src\(\s*\[\s*\{\s*src\s*:\s*['"]([^'"]+)['"]/i)
+          if (srcMatch) {
+            const rawPath = srcMatch[1]
+            const mp4Url = rawPath.startsWith('http')
+              ? rawPath
+              : `https://video.sibnet.ru${rawPath.startsWith('/') ? '' : '/'}${rawPath}`
+            return {
+              url: mp4Url,
+              type: 'mp4',
+              headers: { Referer: 'https://video.sibnet.ru/' }
+            }
+          }
+        }
+      }
+
+      // 11. Videa (videa.hu) (.mp4)
+      if (lower.includes('videa.hu')) {
+        const html = await this.fetchHtml(embedUrl, { headers: refHeader })
+        if (html) {
+          const xmlMatch = html.match(/video_src['"]?\s*[:=]\s*['"]([^'"]+\.mp4[^'"]*)['"]/i)
+          if (xmlMatch) {
+            const raw = xmlMatch[1].replace(/\\u002F/g, '/').replace(/\\/g, '')
+            return {
+              url: raw.startsWith('//') ? `https:${raw}` : raw,
+              type: 'mp4',
+              headers: { Referer: 'https://videa.hu/' }
+            }
+          }
+          const idMatch = embedUrl.match(/[?&]v=([a-zA-Z0-9]+)/)
+          if (idMatch) {
+            const xml = await this.fetchHtml(
+              `https://videa.hu/player/xml?platform=desktop&v=${idMatch[1]}`,
+              {
+                headers: { Referer: 'https://videa.hu/' }
+              }
+            )
+            if (xml) {
+              const sourceMatch = xml.match(
+                /<video_source[^>]*>(https?:\/\/[^<]+)<\/video_source>/i
+              )
+              if (sourceMatch) {
+                return {
+                  url: sourceMatch[1].replace(/&amp;/g, '&'),
+                  type: 'mp4',
+                  headers: { Referer: 'https://videa.hu/' }
+                }
+              }
+            }
+          }
+        }
+      }
+
+      // 12. Streamtape (streamtape.*) (.mp4)
+      if (lower.includes('streamtape')) {
+        const html = await this.fetchHtml(embedUrl, { headers: refHeader })
+        if (html) {
+          const linkMatch =
+            html.match(
+              /document\.getElementById\(['"](?:robotlink|ideoolink)['"]\)\.innerHTML\s*=\s*['"]([^'"]+)['"]\s*\+\s*\(['"]([^'"]+)['"]\)\.substring\((\d+)\)/i
+            ) ||
+            html.match(
+              /innerHTML\s*=\s*['"](\/\/streamtape\.[^'"]+)['"]\s*\+\s*\(['"]([^'"]+)['"]\)\.substring\((\d+)\)/i
+            )
+          if (linkMatch) {
+            const prefix = linkMatch[1]
+            const suffix = linkMatch[2].substring(parseInt(linkMatch[3], 10))
+            const fullUrl = `${prefix}${suffix}`
+            return {
+              url: fullUrl.startsWith('//') ? `https:${fullUrl}` : fullUrl,
+              type: 'mp4',
+              headers: { Referer: embedOrigin || cleanEmbedUrl }
+            }
+          }
+        }
+      }
+
+      // 13. Dailymotion (.m3u8)
+      if (lower.includes('dailymotion.com') || lower.includes('dai.ly')) {
+        const idMatch =
+          embedUrl.match(/\/embed\/video\/([a-zA-Z0-9]+)/i) ||
+          embedUrl.match(/\/video\/([a-zA-Z0-9]+)/i) ||
+          embedUrl.match(/[?&]video=([a-zA-Z0-9]+)/i)
+        if (idMatch) {
+          const metaJson = await this.fetchHtml(
+            `https://www.dailymotion.com/player/metadata/video/${idMatch[1]}`,
+            { headers: { Referer: 'https://www.dailymotion.com/' } }
+          )
+          if (metaJson) {
+            try {
+              const meta = JSON.parse(metaJson)
+              const autoUrl = meta?.qualities?.auto?.[0]?.url
+              if (autoUrl && typeof autoUrl === 'string') {
+                return {
+                  url: autoUrl,
+                  type: 'hls',
+                  headers: { Referer: 'https://www.dailymotion.com/' }
+                }
+              }
+            } catch {}
+          }
+        }
+      }
+
+      // 14. Rumble (.m3u8 / .mp4)
+      if (lower.includes('rumble.com')) {
+        const html = await this.fetchHtml(embedUrl, { headers: refHeader })
+        if (html) {
+          const hlsMatch = html.match(/"hls"\s*:\s*\{\s*"auto"\s*:\s*\{\s*"url"\s*:\s*"([^"]+)"/i)
+          if (hlsMatch) {
+            return {
+              url: hlsMatch[1].replace(/\\/g, ''),
+              type: 'hls',
+              headers: { Referer: 'https://rumble.com/' }
+            }
+          }
+          const mp4Match = html.match(/"mp4"\s*:\s*\{\s*"url"\s*:\s*"([^"]+\.mp4[^"]*)"/i)
+          if (mp4Match) {
+            return {
+              url: mp4Match[1].replace(/\\/g, ''),
+              type: 'mp4',
+              headers: { Referer: 'https://rumble.com/' }
+            }
+          }
+        }
+      }
+
+      // 15. YourUpload (.mp4)
+      if (lower.includes('yourupload.com')) {
+        const html = await this.fetchHtml(embedUrl, { headers: refHeader })
+        if (html) {
+          const fileMatch = html.match(/file\s*:\s*['"](https?:\/\/[^'"]+\.mp4[^'"]*)['"]/i)
+          if (fileMatch) {
+            return {
+              url: fileMatch[1],
+              type: 'mp4',
+              headers: { Referer: 'https://www.yourupload.com/' }
+            }
           }
         }
       }
