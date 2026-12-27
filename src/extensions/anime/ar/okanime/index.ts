@@ -10,7 +10,7 @@ export class OKAnimeSource extends AnimeSource {
     super(
       'ma.autakimi.extension.ar.okanime',
       'OKAnime',
-      '0.0.2',
+      '0.0.3',
       'https://ww3.okanime.xyz',
       'ar',
       'ma.autakimi.extension.ar.okanime',
@@ -348,23 +348,23 @@ export class OKAnimeSource extends AnimeSource {
       servers.push({ name: 'Web View Player', url: episodeUrl })
     }
 
-    const enhancedServers: StreamingServer[] = []
-    for (const s of servers) {
-      const direct = await this.resolveDirectStream(s.url)
-      if (direct) {
-        enhancedServers.push({
-          name: `${s.name} ⚡ Direct`,
-          url: direct.url,
-          type: direct.type as any,
-          headers: direct.headers
-        })
-      } else {
-        enhancedServers.push({
+    const enhancedServers: StreamingServer[] = await Promise.all(
+      servers.map(async (s): Promise<StreamingServer> => {
+        const direct = await this.resolveDirectStream(s.url)
+        if (direct) {
+          return {
+            name: `${s.name} ⚡ Direct`,
+            url: direct.url,
+            type: direct.type as any,
+            headers: direct.headers
+          }
+        }
+        return {
           name: s.name,
           url: s.url
-        })
-      }
-    }
+        }
+      })
+    )
 
     // Prioritize direct native servers first
     enhancedServers.sort((a, b) => {
@@ -382,7 +382,7 @@ export const config = {
   pkg: 'ma.autakimi.extension.ar.okanime',
   lang: 'ar',
   type: 'anime',
-  version: '0.0.2',
+  version: '0.0.3',
   status: 'broken',
   baseClass: 'Native',
   sources: [{ name: 'OKAnime', id: 'okanime', baseUrl: 'https://ww3.okanime.xyz' }]
