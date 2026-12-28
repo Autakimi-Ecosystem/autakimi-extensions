@@ -83,7 +83,7 @@ export class AllAnimeSource extends AnimeSource {
     super(
       'ma.autakimi.extension.en.allanime',
       'AllAnime',
-      '0.0.1',
+      '0.0.2',
       'https://allmanga.to',
       'en',
       'ma.autakimi.extension.en.allanime',
@@ -321,7 +321,7 @@ export const config = {
   pkg: 'ma.autakimi.extension.en.allanime',
   lang: 'en',
   type: 'anime',
-  version: '0.0.1',
+  version: '0.0.2',
   status: 'partial',
   baseClass: 'Native',
   sources: [{ name: 'AllAnime', id: 'allanime-en', baseUrl: 'https://allmanga.to' }]

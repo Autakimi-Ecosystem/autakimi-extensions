@@ -4,7 +4,7 @@
     "pkg": "ma.autakimi.extension.ar.anime4up",
     "lang": "ar",
     "type": "anime",
-    "version": "0.0.5",
+    "version": "0.0.6",
     "status": "supported",
     "baseClass": "Native",
     "sources": [
@@ -38,7 +38,7 @@
     "pkg": "ma.autakimi.extension.ar.ristoanime",
     "lang": "ar",
     "type": "anime",
-    "version": "0.0.8",
+    "version": "0.0.9",
     "status": "supported",
     "baseClass": "Native",
     "sources": [
@@ -55,7 +55,7 @@
     "pkg": "ma.autakimi.extension.ar.shahiidanime",
     "lang": "ar",
     "type": "anime",
-    "version": "0.0.7",
+    "version": "0.0.8",
     "status": "supported",
     "baseClass": "Native",
     "sources": [
