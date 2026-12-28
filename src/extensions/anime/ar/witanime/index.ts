@@ -10,7 +10,7 @@ export class WitAnimeSource extends AnimeSource {
     super(
       'ma.autakimi.extension.ar.witanime',
       'WitAnime',
-      '0.0.4',
+      '0.0.5',
       'https://witanime.site',
       'ar',
       'ma.autakimi.extension.ar.witanime',
@@ -98,7 +98,7 @@ export class WitAnimeSource extends AnimeSource {
         title,
         coverUrl,
         url: animeUrl,
-        status: 'partial',
+        status: 'Unknown',
         author: '',
         artist: '',
         description: '',
@@ -360,7 +360,7 @@ export const config = {
   pkg: 'ma.autakimi.extension.ar.witanime',
   lang: 'ar',
   type: 'anime',
-  version: '0.0.4',
+  version: '0.0.5',
   status: 'partial',
   baseClass: 'Native',
   sources: [{ name: 'WitAnime', id: 'witanime', baseUrl: 'https://witanime.site' }]
