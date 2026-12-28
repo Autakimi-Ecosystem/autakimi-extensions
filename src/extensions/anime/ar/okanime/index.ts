@@ -10,7 +10,7 @@ export class OKAnimeSource extends AnimeSource {
     super(
       'ma.autakimi.extension.ar.okanime',
       'OKAnime',
-      '0.0.3',
+      '0.0.4',
       'https://ww3.okanime.xyz',
       'ar',
       'ma.autakimi.extension.ar.okanime',
@@ -135,7 +135,7 @@ export class OKAnimeSource extends AnimeSource {
           title,
           coverUrl: img.startsWith('/') ? `${this.baseUrl}${img}` : img,
           url: animeUrl,
-          status: 'broken',
+          status: 'Unknown',
           author: '',
           artist: '',
           description: '',
@@ -382,7 +382,7 @@ export const config = {
   pkg: 'ma.autakimi.extension.ar.okanime',
   lang: 'ar',
   type: 'anime',
-  version: '0.0.3',
+  version: '0.0.4',
   status: 'broken',
   baseClass: 'Native',
   sources: [{ name: 'OKAnime', id: 'okanime', baseUrl: 'https://ww3.okanime.xyz' }]
