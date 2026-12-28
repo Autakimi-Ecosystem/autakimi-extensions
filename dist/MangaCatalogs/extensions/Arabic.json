@@ -317,8 +317,8 @@
     "name": "Mangalek",
     "pkg": "ma.autakimi.extension.ar.mangalek",
     "lang": "ar",
-    "version": "0.0.9",
-    "status": "partial",
+    "version": "0.0.10",
+    "status": "supported",
     "nsfw": 0,
     "sources": [
       {
@@ -329,14 +329,14 @@
       }
     ],
     "baseClass": "Native",
-    "isFullySupported": false
+    "isFullySupported": true
   },
   {
     "name": "Mangalink",
     "pkg": "ma.autakimi.extension.ar.mangalink",
     "lang": "ar",
-    "version": "0.0.7",
-    "status": "partial",
+    "version": "0.0.8",
+    "status": "supported",
     "nsfw": 0,
     "baseClass": "Native",
     "sources": [
@@ -347,7 +347,7 @@
         "baseUrl": "https://link-manga.net"
       }
     ],
-    "isFullySupported": false
+    "isFullySupported": true
   },
   {
     "name": "MangaLionz",
@@ -385,8 +385,8 @@
     "name": "MangaSid",
     "pkg": "ma.autakimi.extension.ar.mangasid",
     "lang": "ar",
-    "version": "0.0.1",
-    "status": "partial",
+    "version": "0.0.2",
+    "status": "supported",
     "nsfw": 0,
     "baseClass": "Native",
     "sources": [
@@ -397,14 +397,14 @@
         "baseUrl": "https://mangasid.com"
       }
     ],
-    "isFullySupported": false
+    "isFullySupported": true
   },
   {
     "name": "MangaSpark",
     "pkg": "ma.autakimi.extension.ar.mangaspark",
     "lang": "ar",
-    "version": "0.0.2",
-    "status": "partial",
+    "version": "0.0.3",
+    "status": "supported",
     "nsfw": 0,
     "baseClass": "Native",
     "sources": [
@@ -415,14 +415,14 @@
         "baseUrl": "https://sparkmanga.net"
       }
     ],
-    "isFullySupported": false
+    "isFullySupported": true
   },
   {
     "name": "Manga Starz",
     "pkg": "ma.autakimi.extension.ar.mangastarz",
     "lang": "ar",
-    "version": "0.0.2",
-    "status": "partial",
+    "version": "0.0.3",
+    "status": "supported",
     "nsfw": 0,
     "baseClass": "Native",
     "sources": [
@@ -433,7 +433,7 @@
         "baseUrl": "https://starzmanga.org"
       }
     ],
-    "isFullySupported": false
+    "isFullySupported": true
   },
   {
     "name": "MangaSwat",
@@ -473,8 +473,8 @@
     "name": "MangaTek",
     "pkg": "ma.autakimi.extension.ar.mangatek",
     "lang": "ar",
-    "version": "0.0.2",
-    "status": "partial",
+    "version": "0.0.3",
+    "status": "supported",
     "nsfw": 0,
     "baseClass": "Native",
     "sources": [
@@ -485,7 +485,7 @@
         "baseUrl": "https://mangatek.com"
       }
     ],
-    "isFullySupported": false
+    "isFullySupported": true
   },
   {
     "name": "MangaTime",

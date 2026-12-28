@@ -7,7 +7,7 @@ export class MangaLink extends MadaraSource {
     super(
       'ma.autakimi.extension.ar.mangalink',
       'Mangalink',
-      '0.0.7',
+      '0.0.8',
       'https://link-manga.net',
       'ar',
       'ma.autakimi.extension.ar.mangalink',
@@ -91,8 +91,8 @@ export const config = {
   name: 'Mangalink',
   pkg: 'ma.autakimi.extension.ar.mangalink',
   lang: 'ar',
-  version: '0.0.7',
-  status: 'partial',
+  version: '0.0.8',
+  status: 'supported',
   nsfw: 0,
   baseClass: 'Native',
   sources: [
