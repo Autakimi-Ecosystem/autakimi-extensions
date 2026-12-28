@@ -10,7 +10,7 @@ export class Anime4UpSource extends AnimeSource {
     super(
       'ma.autakimi.extension.ar.anime4up',
       'Anime4Up',
-      '0.0.5',
+      '0.0.6',
       'https://anime4up.quest',
       'ar',
       'ma.autakimi.extension.ar.anime4up',
@@ -342,7 +342,7 @@ export const config = {
   pkg: 'ma.autakimi.extension.ar.anime4up',
   lang: 'ar',
   type: 'anime',
-  version: '0.0.5',
+  version: '0.0.6',
   status: 'supported',
   baseClass: 'Native',
   sources: [{ name: 'Anime4Up', id: 'anime4up', baseUrl: 'https://anime4up.quest' }]
