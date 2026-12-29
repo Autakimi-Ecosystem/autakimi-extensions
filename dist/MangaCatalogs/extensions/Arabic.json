@@ -385,7 +385,7 @@
     "name": "MangaSid",
     "pkg": "ma.autakimi.extension.ar.mangasid",
     "lang": "ar",
-    "version": "0.0.3",
+    "version": "0.0.5",
     "status": "supported",
     "nsfw": 0,
     "baseClass": "Native",
