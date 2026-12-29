@@ -9,7 +9,7 @@ export class MangaSid extends MadaraSource {
     super(
       'ma.autakimi.extension.ar.mangasid',
       'MangaSid',
-      '0.0.2',
+      '0.0.3',
       'https://mangasid.com',
       'ar',
       'ma.autakimi.extension.ar.mangasid',
@@ -200,18 +200,41 @@ export class MangaSid extends MadaraSource {
       }
     }
 
-    // Fallback: search for direct image tags in the reader container
+    // Fallback: search ONLY inside the reader page containers (.manga-page img),
+    // excluding comment avatars, profile decorations, site logos, and covers.
     const $ = cheerio.load(html)
     const pages: string[] = []
-    $('img').each((_, el) => {
-      const src = $(el).attr('src') || $(el).attr('data-src')
-      if (
-        src &&
-        (src.includes('/stream/') || src.includes('mangasid') || src.includes('mangatek'))
-      ) {
+    const isExcludedAsset = (url: string) => {
+      const lower = url.toLowerCase()
+      return (
+        lower.includes('/avatars/') ||
+        lower.includes('/decorations/') ||
+        lower.includes('/logo/') ||
+        lower.includes('/covers/')
+      )
+    }
+
+    $('.manga-page img').each((_, el) => {
+      const src = ($(el).attr('src') || $(el).attr('data-src') || '').trim()
+      if (src && !isExcludedAsset(src)) {
         pages.push(src)
       }
     })
+
+    if (pages.length === 0) {
+      $('img').each((_, el) => {
+        const src = ($(el).attr('src') || $(el).attr('data-src') || '').trim()
+        if (
+          src &&
+          !isExcludedAsset(src) &&
+          (src.includes('/stream/') ||
+            src.includes('/public-mangatek/') ||
+            src.includes('img.mangasid.com'))
+        ) {
+          pages.push(src)
+        }
+      })
+    }
 
     return [...new Set(pages)]
   }
@@ -221,7 +244,7 @@ export const config = {
   name: 'MangaSid',
   pkg: 'ma.autakimi.extension.ar.mangasid',
   lang: 'ar',
-  version: '0.0.2',
+  version: '0.0.3',
   status: 'supported',
   nsfw: 0,
   baseClass: 'Native',
