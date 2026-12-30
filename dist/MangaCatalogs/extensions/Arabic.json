@@ -317,7 +317,7 @@
     "name": "Mangalek",
     "pkg": "ma.autakimi.extension.ar.mangalek",
     "lang": "ar",
-    "version": "0.0.10",
+    "version": "0.0.11",
     "status": "supported",
     "nsfw": 0,
     "sources": [
@@ -473,7 +473,7 @@
     "name": "MangaTek",
     "pkg": "ma.autakimi.extension.ar.mangatek",
     "lang": "ar",
-    "version": "0.0.3",
+    "version": "0.0.4",
     "status": "supported",
     "nsfw": 0,
     "baseClass": "Native",
