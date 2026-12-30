@@ -409,7 +409,8 @@ export class MadaraSource implements ISourceAdapter {
       if (!url || seenUrls.has(key)) return
       seenUrls.add(key)
       const title = a.text().trim()
-      const numStr = title.match(/\d+[\.\d]*/)?.[0] || '0'
+      const numMatch = title.match(/\d+(?:\.\d+)?/)
+      const parsedNum = numMatch ? parseFloat(numMatch[0]) : NaN
       const container = a.closest('.wp-manga-chapter, li, .chapter-item')
       let dateStr = container.find('.chapter-release-date, .post-on').text().trim()
       if (!dateStr || dateStr.length < 3)
@@ -421,7 +422,7 @@ export class MadaraSource implements ISourceAdapter {
         id: url,
         title,
         url,
-        number: parseFloat(numStr) || rows.length - i,
+        number: Number.isFinite(parsedNum) ? parsedNum : rows.length - i,
         date: dateStr || undefined
       })
     })

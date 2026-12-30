@@ -50,10 +50,11 @@ if (typeof params !== "undefined" && params.type === "fetchChapters") {
     let createdAt = a.find(".chapterdate").text().trim() || cardNode.find(".chapter-date").text().trim() || new Date().toISOString();
     
     if (url) {
+      const parsedChapter = parseFloat(chapter);
       items.push({
         id: url,
         url: url,
-        number: parseFloat(chapter) || (i + 1),
+        number: Number.isFinite(parsedChapter) ? parsedChapter : (i + 1),
         title: "Chapter " + chapter,
         date: createdAt,
         attributes: { chapter, title: "Chapter " + chapter, createdAt }
