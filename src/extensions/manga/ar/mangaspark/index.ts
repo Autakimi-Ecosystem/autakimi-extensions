@@ -6,7 +6,7 @@ export class MangaSpark extends MadaraSource {
     super(
       'ma.autakimi.extension.ar.mangaspark',
       'MangaSpark',
-      '0.0.3',
+      '0.0.4',
       'https://sparkmanga.net',
       'ar',
       'ma.autakimi.extension.ar.mangaspark',
@@ -35,7 +35,7 @@ export const config = {
   name: 'MangaSpark',
   pkg: 'ma.autakimi.extension.ar.mangaspark',
   lang: 'ar',
-  version: '0.0.3',
+  version: '0.0.4',
   status: 'supported',
   nsfw: 0,
   baseClass: 'Native',

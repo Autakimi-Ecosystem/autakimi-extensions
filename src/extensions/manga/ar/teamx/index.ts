@@ -7,7 +7,7 @@ export class TeamX extends MadaraSource {
     super(
       'ma.autakimi.extension.ar.teamx',
       'Team X',
-      '0.0.3',
+      '0.0.4',
       'https://fareeqx.com',
       'ar',
       'ma.autakimi.extension.ar.teamx',
@@ -238,7 +238,7 @@ export const config = {
   name: 'Team X',
   pkg: 'ma.autakimi.extension.ar.teamx',
   lang: 'ar',
-  version: '0.0.3',
+  version: '0.0.4',
   status: 'supported',
   nsfw: 0,
   sources: [

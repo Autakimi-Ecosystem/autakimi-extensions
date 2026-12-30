@@ -11,7 +11,7 @@ export class ArenaScans extends MadaraSource {
     super(
       'ma.autakimi.extension.en.arenascans',
       'Arena Scans',
-      '0.0.1',
+      '0.0.2',
       'https://arenascans.org',
       'en',
       'ma.autakimi.extension.en.arenascans',
@@ -235,7 +235,7 @@ export const config = {
   name: 'Arena Scans',
   pkg: 'ma.autakimi.extension.en.arenascans',
   lang: 'en',
-  version: '0.0.1',
+  version: '0.0.2',
   status: 'supported',
   nsfw: 0,
   baseClass: 'Native',

@@ -243,7 +243,7 @@ export class MangaSid extends MadaraSource {
     super(
       'ma.autakimi.extension.ar.mangasid',
       'MangaSid',
-      '0.0.5',
+      '0.0.6',
       'https://mangasid.com',
       'ar',
       'ma.autakimi.extension.ar.mangasid',
@@ -560,7 +560,7 @@ export const config = {
   name: 'MangaSid',
   pkg: 'ma.autakimi.extension.ar.mangasid',
   lang: 'ar',
-  version: '0.0.5',
+  version: '0.0.6',
   status: 'supported',
   nsfw: 0,
   baseClass: 'Native',
