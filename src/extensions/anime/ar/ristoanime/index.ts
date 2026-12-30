@@ -10,7 +10,7 @@ export class RistoAnimeSource extends AnimeSource {
     super(
       'ma.autakimi.extension.ar.ristoanime',
       'RistoAnime',
-      '0.0.9',
+      '0.0.10',
       'https://ristoanime.cc',
       'ar',
       'ma.autakimi.extension.ar.ristoanime',
@@ -374,9 +374,13 @@ export class RistoAnimeSource extends AnimeSource {
 
       const numStr =
         $(el).find('em, span, b').text().trim() ||
-        $(el).text().trim().match(/\d+/)?.[0] ||
+        $(el)
+          .text()
+          .trim()
+          .match(/\d+(?:\.\d+)?/)?.[0] ||
         String(i + 1)
-      const num = parseFloat(numStr) || i + 1
+      const parsedNum = parseFloat(numStr)
+      const num = Number.isFinite(parsedNum) ? parsedNum : i + 1
 
       chapters.push({
         id: epUrl,
@@ -565,7 +569,7 @@ export const config = {
   pkg: 'ma.autakimi.extension.ar.ristoanime',
   lang: 'ar',
   type: 'anime',
-  version: '0.0.9',
+  version: '0.0.10',
   status: 'supported',
   baseClass: 'Native',
   sources: [{ name: 'RistoAnime', id: '12345', baseUrl: 'https://ristoanime.cc' }]

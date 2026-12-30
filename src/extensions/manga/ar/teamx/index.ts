@@ -7,7 +7,7 @@ export class TeamX extends MadaraSource {
     super(
       'ma.autakimi.extension.ar.teamx',
       'Team X',
-      '0.0.4',
+      '0.0.5',
       'https://fareeqx.com',
       'ar',
       'ma.autakimi.extension.ar.teamx',
@@ -160,7 +160,13 @@ export class TeamX extends MadaraSource {
       const $a = $(el).find('a.chapter-link')
       const href = $a.attr('href')
       if (href) {
-        const numStr = $(el).find('.chapter-number').text().trim().match(/\d+/)?.[0] || '0'
+        const numMatch = $(el)
+          .find('.chapter-number')
+          .text()
+          .trim()
+          .match(/\d+(?:\.\d+)?/)
+        const parsedNum = numMatch ? parseFloat(numMatch[0]) : NaN
+        const numStr = numMatch ? numMatch[0] : String(i + 1)
         let title = $(el).find('.chapter-number').text().trim()
         const sub = $(el).find('.chapter-title').text().trim()
         if (sub) {
@@ -173,7 +179,7 @@ export class TeamX extends MadaraSource {
           id: href,
           title: title || `Chapter ${numStr}`,
           url: href,
-          number: parseFloat(numStr) || i + 1,
+          number: Number.isFinite(parsedNum) ? parsedNum : i + 1,
           date: dateStr
         })
       }
@@ -189,12 +195,17 @@ export class TeamX extends MadaraSource {
           $(el).text().trim().length < 100 &&
           href.split('/').length > 5
         ) {
-          const numStr = $(el).text().trim().match(/\d+/)?.[0] || '0'
+          const numMatch = $(el)
+            .text()
+            .trim()
+            .match(/\d+(?:\.\d+)?/)
+          const parsedNum = numMatch ? parseFloat(numMatch[0]) : NaN
+          const numStr = numMatch ? numMatch[0] : String(i + 1)
           chapters.push({
             id: href,
             title: $(el).text().trim() || `Chapter ${numStr}`,
             url: href,
-            number: parseFloat(numStr) || i + 1
+            number: Number.isFinite(parsedNum) ? parsedNum : i + 1
           })
         }
       })
@@ -238,7 +249,7 @@ export const config = {
   name: 'Team X',
   pkg: 'ma.autakimi.extension.ar.teamx',
   lang: 'ar',
-  version: '0.0.4',
+  version: '0.0.5',
   status: 'supported',
   nsfw: 0,
   sources: [

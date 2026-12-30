@@ -6,7 +6,7 @@ export class Manga3asq extends MadaraSource {
     super(
       'ma.autakimi.extension.ar.manga3asq',
       '3asq',
-      '0.0.4',
+      '0.0.5',
       'https://3asq.online',
       'ar',
       'ma.autakimi.extension.ar.manga3asq',
@@ -46,7 +46,7 @@ export const config = {
   name: '3asq',
   pkg: 'ma.autakimi.extension.ar.manga3asq',
   lang: 'ar',
-  version: '0.0.4',
+  version: '0.0.5',
   status: 'supported',
   nsfw: 0,
   baseClass: 'Native',
