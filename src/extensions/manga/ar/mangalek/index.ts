@@ -7,7 +7,7 @@ export class MangaLek extends MadaraSource {
     super(
       'ma.autakimi.extension.ar.mangalek',
       'Manga Lek',
-      '0.0.12',
+      '0.0.13',
       'https://mangaleknet.com', // Updated to latest working mirror
       'ar',
       'ma.autakimi.extension.ar.mangalek',
@@ -237,7 +237,7 @@ export const config = {
   name: 'Mangalek',
   pkg: 'ma.autakimi.extension.ar.mangalek',
   lang: 'ar',
-  version: '0.0.12',
+  version: '0.0.13',
   status: 'supported',
   nsfw: 0,
   sources: [
