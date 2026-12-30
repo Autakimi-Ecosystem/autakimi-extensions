@@ -6,7 +6,7 @@ export class MangaStarz extends MadaraSource {
     super(
       'ma.autakimi.extension.ar.mangastarz',
       'Manga Starz',
-      '0.0.3',
+      '0.0.4',
       'https://starzmanga.org',
       'ar',
       'ma.autakimi.extension.ar.mangastarz',
@@ -35,7 +35,7 @@ export const config = {
   name: 'Manga Starz',
   pkg: 'ma.autakimi.extension.ar.mangastarz',
   lang: 'ar',
-  version: '0.0.3',
+  version: '0.0.4',
   status: 'supported',
   nsfw: 0,
   baseClass: 'Native',
