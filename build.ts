@@ -145,14 +145,51 @@ function buildPlugins() {
 
 const EXTENSIONS_SRC_DIR = path.join(SRC_DIR, 'extensions')
 
-async function buildExtensionsAndCatalogs() {
-  console.log('Building extensions and catalogs...')
+function parseOnlyFilters(argv: string[]): string[] {
+  const filters: string[] = []
+  for (let i = 0; i < argv.length; i++) {
+    const arg = argv[i]
+    if ((arg === '--filter' || arg === '--ext') && argv[i + 1]) {
+      filters.push(...argv[i + 1].split(','))
+      i++
+    } else if (arg.startsWith('--filter=')) {
+      filters.push(...arg.slice('--filter='.length).split(','))
+    } else if (arg.startsWith('--ext=')) {
+      filters.push(...arg.slice('--ext='.length).split(','))
+    }
+  }
+  if (filters.length === 0 && process.env.BUILD_ONLY) {
+    filters.push(...process.env.BUILD_ONLY.split(','))
+  }
+  return filters.map((f) => f.trim().toLowerCase()).filter(Boolean)
+}
+
+function matchesOnlyFilter(
+  filters: string[],
+  folderName: string,
+  pkg?: string,
+  name?: string
+): boolean {
+  if (filters.length === 0) return true
+  const candidates = [folderName, pkg || '', name || ''].map((c) => c.toLowerCase())
+  return filters.some((f) =>
+    candidates.some((c) => c === f || c.endsWith(`.${f}`) || c.includes(f))
+  )
+}
+
+async function buildExtensionsAndCatalogs(onlyFilters: string[] = []) {
+  console.log(
+    onlyFilters.length > 0
+      ? `Building ONLY extensions matching: ${onlyFilters.join(', ')}...`
+      : 'Building extensions and catalogs...'
+  )
   if (!fs.existsSync(JS_OUT_DIR)) fs.mkdirSync(JS_OUT_DIR, { recursive: true })
 
   const mangaCatalogs: Record<string, any[]> = {}
   const animeCatalogs: Record<string, any[]> = {}
   const mangaSources: any[] = []
   const animeSources: any[] = []
+  let matchedCount = 0
 
   if (fs.existsSync(EXTENSIONS_SRC_DIR)) {
     const types = fs.readdirSync(EXTENSIONS_SRC_DIR)
@@ -194,6 +231,11 @@ async function buildExtensionsAndCatalogs() {
             console.log(`  - Skipping disabled extension: ${config.pkg || config.name}`)
             continue
           }
+
+          if (!matchesOnlyFilter(onlyFilters, ext, config.pkg, config.name)) {
+            continue
+          }
+          matchedCount++
 
           const id = config.pkg
 
@@ -296,6 +338,71 @@ export default executeExtension(source, params);
     }
   }
 
+  if (onlyFilters.length > 0 && matchedCount === 0) {
+    throw new Error(`No extension matched --filter=${onlyFilters.join(',')}`)
+  }
+
+  const langMap: Record<string, string> = {
+    ar: 'Arabic',
+    en: 'English',
+    all: 'Global',
+    es: 'Spanish',
+    fr: 'French',
+    id: 'Indonesian',
+    it: 'Italian',
+    ja: 'Japanese',
+    ko: 'Korean',
+    pl: 'Polish',
+    'pt-br': 'Portuguese-Brazil',
+    ru: 'Russian',
+    th: 'Thai',
+    tr: 'Turkish',
+    uk: 'Ukrainian',
+    vi: 'Vietnamese'
+  }
+
+  if (onlyFilters.length > 0) {
+    const patchCatalog = (
+      catalogs: Record<string, any[]>,
+      catalogName: string,
+      sourcesName: string,
+      sourcesArr: any[]
+    ) => {
+      if (sourcesArr.length === 0) return
+      const sourcesPath = path.join(DIST_DIR, sourcesName)
+      if (fs.existsSync(sourcesPath)) {
+        const key = sourcesName.replace('.json', '')
+        const existing = JSON.parse(fs.readFileSync(sourcesPath, 'utf8'))
+        const list: any[] = Array.isArray(existing[key]) ? existing[key] : []
+        for (const src of sourcesArr) {
+          const idx = list.findIndex((item) => item.id === src.id)
+          if (idx >= 0) list[idx] = src
+          else list.push(src)
+        }
+        existing[key] = list
+        fs.writeFileSync(sourcesPath, JSON.stringify(existing, null, 2), 'utf8')
+      }
+
+      const catalogDir = path.join(DIST_DIR, catalogName, 'extensions')
+      for (const [lang, exts] of Object.entries(catalogs)) {
+        const filePath = path.join(catalogDir, `${langMap[lang] || lang}.json`)
+        if (!fs.existsSync(filePath)) continue
+        const list: any[] = JSON.parse(fs.readFileSync(filePath, 'utf8'))
+        for (const entry of exts) {
+          const idx = list.findIndex((item) => item.pkg === entry.pkg)
+          if (idx >= 0) list[idx] = entry
+          else list.push(entry)
+        }
+        fs.writeFileSync(filePath, JSON.stringify(list, null, 2), 'utf8')
+      }
+    }
+
+    patchCatalog(mangaCatalogs, 'MangaCatalogs', 'manga_sources.json', mangaSources)
+    patchCatalog(animeCatalogs, 'AnimeCatalogs', 'anime_sources.json', animeSources)
+    console.log(`Patched catalog entries for ${matchedCount} extension(s).`)
+    return
+  }
+
   const writeCatalogs = (
     catalogs: Record<string, any[]>,
     catalogName: string,
@@ -367,25 +474,6 @@ export default executeExtension(source, params);
     }
 
     // 2. Process compiled native extensions
-    const langMap: Record<string, string> = {
-      ar: 'Arabic',
-      en: 'English',
-      all: 'Global',
-      es: 'Spanish',
-      fr: 'French',
-      id: 'Indonesian',
-      it: 'Italian',
-      ja: 'Japanese',
-      ko: 'Korean',
-      pl: 'Polish',
-      'pt-br': 'Portuguese-Brazil',
-      ru: 'Russian',
-      th: 'Thai',
-      tr: 'Turkish',
-      uk: 'Ukrainian',
-      vi: 'Vietnamese'
-    }
-
     // const availableCatalogs: string[] = [] // Already declared above
     for (const [lang, exts] of Object.entries(catalogs)) {
       const fileName = `${langMap[lang] || lang}.json`
@@ -444,10 +532,13 @@ function buildManifest() {
 
 async function run() {
   try {
-    buildManifest()
-    buildTemplates()
-    buildPlugins()
-    await buildExtensionsAndCatalogs()
+    const onlyFilters = parseOnlyFilters(process.argv.slice(2))
+    if (onlyFilters.length === 0) {
+      buildManifest()
+      buildTemplates()
+      buildPlugins()
+    }
+    await buildExtensionsAndCatalogs(onlyFilters)
     console.log('Build pipeline completed successfully.')
   } catch (e: any) {
     console.error('Build execution failed:', e.message)
