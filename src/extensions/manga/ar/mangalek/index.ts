@@ -7,7 +7,7 @@ export class MangaLek extends MadaraSource {
     super(
       'ma.autakimi.extension.ar.mangalek',
       'Manga Lek',
-      '0.0.10',
+      '0.0.11',
       'https://mangaleknet.com', // Updated to latest working mirror
       'ar',
       'ma.autakimi.extension.ar.mangalek',
@@ -97,25 +97,99 @@ export class MangaLek extends MadaraSource {
     return { manga: [], hasNextPage: false }
   }
 
+  private extractSlugFromUrl(url: string): string {
+    const match = url.match(/\/manga\/([^/?#]+)/i)
+    return match ? decodeURIComponent(match[1]) : ''
+  }
+
+  private async fetchAjaxBySlug(slug: string, template: string): Promise<string> {
+    if (!slug) return ''
+    try {
+      const body = `action=madara_load_more&page=0&template=${encodeURIComponent(template)}&vars[post_type]=wp-manga&vars[name]=${encodeURIComponent(slug)}&vars[posts_per_page]=1`
+      return (
+        (await this.fetchHtml(`${this.baseUrl}/wp-admin/admin-ajax.php`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+            'X-Requested-With': 'XMLHttpRequest',
+            Referer: `${this.baseUrl}/`
+          },
+          body,
+          silent: true
+        })) || ''
+      )
+    } catch {
+      return ''
+    }
+  }
+
   async fetchMangaDetails(manga: Manga): Promise<Manga> {
     try {
-      return await super.fetchMangaDetails(manga)
-    } catch (e: any) {
-      console.log(`[MangaLek] fetchMangaDetails failed, trying Yoast API fallback: ${e.message}`)
-      const yoastUrl = `${this.baseUrl}/wp-json/yoast/v1/get_head?url=${encodeURIComponent(manga.url || '')}`
-      const jsonStr = await this.fetchHtml(yoastUrl, { silent: true })
-      if (jsonStr) {
-        try {
-          const data = JSON.parse(jsonStr)
-          const og = data.json_ld?.['@graph']?.find((x: any) => x['@type'] === 'WebPage')
-          return {
-            ...manga,
-            description: data.og_description || og?.description || manga.description,
-            title: data.title || manga.title
-          }
-        } catch (err) {}
+      const details = await super.fetchMangaDetails(manga)
+      if (details.description || (details.genres && details.genres.length > 0)) {
+        return details
       }
-      return manga
+    } catch (e: any) {
+      console.log(`[MangaLek] fetchMangaDetails failed, trying Yoast/AJAX fallback: ${e.message}`)
+    }
+
+    const slug = this.extractSlugFromUrl(manga.url || '')
+    const [yoastJson, searchHtml] = await Promise.all([
+      this.fetchHtml(
+        `${this.baseUrl}/wp-json/yoast/v1/get_head?url=${encodeURIComponent(manga.url || '')}`,
+        { silent: true }
+      ).catch(() => ''),
+      this.fetchAjaxBySlug(slug, 'madara-core/content/content-search')
+    ])
+
+    let title = manga.title
+    let description = manga.description || ''
+    let status = manga.status
+    let author = manga.author
+    let artist = manga.artist
+    const genres: string[] = Array.isArray(manga.genres) ? [...manga.genres] : []
+
+    if (yoastJson) {
+      try {
+        const data = JSON.parse(yoastJson)
+        const yoast = data.json || data
+        const og = yoast.schema?.['@graph']?.find((x: any) => x['@type'] === 'WebPage')
+        description = yoast.og_description || og?.description || data.og_description || description
+        title = yoast.og_title || yoast.title || data.title || title
+      } catch {}
+    }
+
+    if (searchHtml) {
+      try {
+        const $ = cheerio.load(searchHtml)
+        const parsedTitle = $('.post-title h3 a').first().text().trim()
+        if (parsedTitle) title = parsedTitle
+        const parsedStatus = $('.mg_status .summary-content').first().text().trim()
+        if (parsedStatus) status = parsedStatus
+        const parsedAuthor = $('.mg_author .summary-content').first().text().trim()
+        if (parsedAuthor) author = parsedAuthor
+        const parsedArtist = $('.mg_artists .summary-content').first().text().trim()
+        if (parsedArtist) artist = parsedArtist
+        const parsedGenres: string[] = []
+        $('.mg_genres .summary-content a').each((_, el) => {
+          const g = $(el).text().trim()
+          if (g) parsedGenres.push(g)
+        })
+        if (parsedGenres.length > 0) {
+          genres.length = 0
+          genres.push(...parsedGenres)
+        }
+      } catch {}
+    }
+
+    return {
+      ...manga,
+      title,
+      description,
+      status,
+      author,
+      artist,
+      genres: [...new Set(genres)]
     }
   }
 
@@ -123,43 +197,39 @@ export class MangaLek extends MadaraSource {
     try {
       const chapters = await super.fetchChapters(mangaUrl)
       if (chapters.length > 0) return chapters
-      throw new Error('No chapters found in HTML')
     } catch (e: any) {
-      console.log(`[MangaLek] fetchChapters failed, trying extended ID recovery: ${e.message}`)
-      const html = await this.fetchHtml(mangaUrl, { silent: true })
-      const idMatch =
-        html.match(/manga-id-(\d+)/) ||
-        html.match(/id="manga-id" value="(\d+)"/) ||
-        html.match(/"post_id":"?(\d+)"?/)
-
-      if (idMatch && idMatch[1]) {
-        const mangaId = idMatch[1]
-        const ajaxUrl = `${this.baseUrl}/wp-admin/admin-ajax.php`
-        const body = `action=manga_get_chapters&manga=${mangaId}`
-
-        try {
-          const ajaxRes = await this.fetchHtml(ajaxUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body
-          })
-
-          if (ajaxRes && ajaxRes.length > 50) {
-            const $ = cheerio.load(ajaxRes)
-            const rows = $('.wp-manga-chapter a')
-            const chapters: Chapter[] = []
-            rows.each((i, el) => {
-              const a = $(el)
-              const url = a.attr('href') || ''
-              const title = a.text().trim()
-              if (url) chapters.push({ id: url, title, url, number: rows.length - i })
-            })
-            if (chapters.length > 0) return chapters
-          }
-        } catch (err) {}
-      }
-      return []
+      console.log(`[MangaLek] fetchChapters HTML failed, trying AJAX fallback: ${e.message}`)
     }
+
+    const slug = this.extractSlugFromUrl(mangaUrl)
+    const archiveHtml = await this.fetchAjaxBySlug(slug, 'madara-core/content/content-archive')
+    if (archiveHtml) {
+      const $ = cheerio.load(archiveHtml)
+      const chapters: Chapter[] = []
+      const seen = new Set<string>()
+      $('.chapter-item .chapter a, .wp-manga-chapter a').each((i, el) => {
+        const a = $(el)
+        const url = (a.attr('href') || '').trim()
+        const title = a.text().trim()
+        if (!url || seen.has(url)) return
+        seen.add(url)
+        const numMatch = title.match(/\d+(?:\.\d+)?/)
+        const date =
+          a.closest('.chapter-item').find('.post-on a').attr('title')?.trim() ||
+          a.closest('.chapter-item').find('.post-on').text().trim() ||
+          undefined
+        chapters.push({
+          id: url,
+          title: title || `Chapter ${i + 1}`,
+          url,
+          number: numMatch ? parseFloat(numMatch[0]) : i + 1,
+          date
+        })
+      })
+      if (chapters.length > 0) return chapters
+    }
+
+    return []
   }
 }
 
@@ -167,7 +237,7 @@ export const config = {
   name: 'Mangalek',
   pkg: 'ma.autakimi.extension.ar.mangalek',
   lang: 'ar',
-  version: '0.0.10',
+  version: '0.0.11',
   status: 'supported',
   nsfw: 0,
   sources: [
