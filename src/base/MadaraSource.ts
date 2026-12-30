@@ -176,21 +176,51 @@ export class MadaraSource implements ISourceAdapter {
   private static readonly PLACEHOLDER_IMAGE_RE =
     /(?:dflazy|lazy(?:load)?[-_.]?placeholder|blank\.(?:gif|png|jpg)|spacer\.(?:gif|png))/i
 
-  private firstFromSrcset(srcset?: string): string {
+  private largestFromSrcset(srcset?: string): string {
     if (!srcset) return ''
-    return srcset.split(',')[0]?.trim().split(/\s+/)[0] || ''
+    let bestUrl = ''
+    let bestScore = -1
+    for (const part of srcset.split(',')) {
+      const tokens = part.trim().split(/\s+/)
+      const url = tokens[0] || ''
+      if (!url || url.startsWith('data:image') || MadaraSource.PLACEHOLDER_IMAGE_RE.test(url)) {
+        continue
+      }
+      const descriptor = tokens[1] || ''
+      const match = descriptor.match(/^(\d+(?:\.\d+)?)(w|x)$/i)
+      const score = match
+        ? match[2].toLowerCase() === 'w'
+          ? parseFloat(match[1])
+          : parseFloat(match[1]) * 1000
+        : 0
+      if (score >= bestScore) {
+        bestScore = score
+        bestUrl = url
+      }
+    }
+    return bestUrl
   }
 
-  protected extractImageUrl(imgNode: cheerio.Cheerio<any>): string {
-    const candidates = [
-      imgNode.attr('data-src'),
-      imgNode.attr('data-lazy-src'),
-      imgNode.attr('data-original'),
-      imgNode.attr('data-cdn'),
-      this.firstFromSrcset(imgNode.attr('data-srcset')),
-      this.firstFromSrcset(imgNode.attr('srcset')),
-      imgNode.attr('src')
-    ]
+  protected extractImageUrl(imgNode: cheerio.Cheerio<any>, preferSrcset = false): string {
+    const candidates = preferSrcset
+      ? [
+          this.largestFromSrcset(imgNode.attr('data-srcset')),
+          this.largestFromSrcset(imgNode.attr('srcset')),
+          imgNode.attr('data-src'),
+          imgNode.attr('data-lazy-src'),
+          imgNode.attr('data-original'),
+          imgNode.attr('data-cdn'),
+          imgNode.attr('src')
+        ]
+      : [
+          imgNode.attr('data-src'),
+          imgNode.attr('data-lazy-src'),
+          imgNode.attr('data-original'),
+          imgNode.attr('data-cdn'),
+          this.largestFromSrcset(imgNode.attr('data-srcset')),
+          this.largestFromSrcset(imgNode.attr('srcset')),
+          imgNode.attr('src')
+        ]
     for (const raw of candidates) {
       const val = (raw || '').trim()
       if (!val || val.startsWith('data:image') || MadaraSource.PLACEHOLDER_IMAGE_RE.test(val)) {
@@ -219,7 +249,7 @@ export class MadaraSource implements ISourceAdapter {
       if (!mangaUrl) return
 
       const imgNode = node.find('img').first()
-      const cover = this.extractImageUrl(imgNode)
+      const cover = this.extractImageUrl(imgNode, true)
 
       let status = node.find('.mg_status, .status, .post-on').first().text().trim()
       if (!status) status = node.find('.post-on a').attr('title') || ''
@@ -284,7 +314,7 @@ export class MadaraSource implements ISourceAdapter {
 
     const detailCoverImg = $('.summary_image img').first()
     const detailCover =
-      (detailCoverImg.length > 0 ? this.extractImageUrl(detailCoverImg) : '') ||
+      (detailCoverImg.length > 0 ? this.extractImageUrl(detailCoverImg, true) : '') ||
       safeUrl($('meta[property="og:image"]').attr('content') || '', this.baseUrl)
     const coverUrl =
       detailCover ||
