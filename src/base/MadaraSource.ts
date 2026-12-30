@@ -173,6 +173,34 @@ export class MadaraSource implements ISourceAdapter {
     return this.parseMangaList(url, { page })
   }
 
+  private static readonly PLACEHOLDER_IMAGE_RE =
+    /(?:dflazy|lazy(?:load)?[-_.]?placeholder|blank\.(?:gif|png|jpg)|spacer\.(?:gif|png))/i
+
+  private firstFromSrcset(srcset?: string): string {
+    if (!srcset) return ''
+    return srcset.split(',')[0]?.trim().split(/\s+/)[0] || ''
+  }
+
+  protected extractImageUrl(imgNode: cheerio.Cheerio<any>): string {
+    const candidates = [
+      imgNode.attr('data-src'),
+      imgNode.attr('data-lazy-src'),
+      imgNode.attr('data-original'),
+      imgNode.attr('data-cdn'),
+      this.firstFromSrcset(imgNode.attr('data-srcset')),
+      this.firstFromSrcset(imgNode.attr('srcset')),
+      imgNode.attr('src')
+    ]
+    for (const raw of candidates) {
+      const val = (raw || '').trim()
+      if (!val || val.startsWith('data:image') || MadaraSource.PLACEHOLDER_IMAGE_RE.test(val)) {
+        continue
+      }
+      return safeUrl(val, this.baseUrl)
+    }
+    return ''
+  }
+
   private parseMangaItems($: cheerio.CheerioAPI): Manga[] {
     const manga: Manga[] = []
     const seen = new Set<string>()
@@ -191,9 +219,7 @@ export class MadaraSource implements ISourceAdapter {
       if (!mangaUrl) return
 
       const imgNode = node.find('img').first()
-      let cover =
-        imgNode.attr('src') || imgNode.attr('data-src') || imgNode.attr('data-lazy-src') || ''
-      cover = safeUrl(cover, this.baseUrl)
+      const cover = this.extractImageUrl(imgNode)
 
       let status = node.find('.mg_status, .status, .post-on').first().text().trim()
       if (!status) status = node.find('.post-on a').attr('title') || ''
@@ -256,7 +282,17 @@ export class MadaraSource implements ISourceAdapter {
       genres.push($(el).text().trim())
     })
 
-    return { ...manga, title, description, author, artist, status, genres }
+    const detailCoverImg = $('.summary_image img').first()
+    const detailCover =
+      (detailCoverImg.length > 0 ? this.extractImageUrl(detailCoverImg) : '') ||
+      safeUrl($('meta[property="og:image"]').attr('content') || '', this.baseUrl)
+    const coverUrl =
+      detailCover ||
+      (manga.coverUrl && !MadaraSource.PLACEHOLDER_IMAGE_RE.test(manga.coverUrl)
+        ? manga.coverUrl
+        : '')
+
+    return { ...manga, title, coverUrl, description, author, artist, status, genres }
   }
 
   async fetchChapters(mangaUrl: string): Promise<Chapter[]> {
@@ -335,9 +371,13 @@ export class MadaraSource implements ISourceAdapter {
     }
 
     const chapters: Chapter[] = []
+    const seenUrls = new Set<string>()
     rows.each((i, el) => {
       const a = $(el)
-      const url = a.attr('href') || ''
+      const url = (a.attr('href') || '').trim()
+      const key = url.replace(/\/+$/, '').toLowerCase()
+      if (!url || seenUrls.has(key)) return
+      seenUrls.add(key)
       const title = a.text().trim()
       const numStr = title.match(/\d+[\.\d]*/)?.[0] || '0'
       const container = a.closest('.wp-manga-chapter, li, .chapter-item')
@@ -347,15 +387,13 @@ export class MadaraSource implements ISourceAdapter {
           container.find('.post-on a').attr('title') ||
           container.find('.chapter-release-date a').attr('title') ||
           ''
-      if (url) {
-        chapters.push({
-          id: url,
-          title,
-          url,
-          number: parseFloat(numStr) || rows.length - i,
-          date: dateStr || undefined
-        })
-      }
+      chapters.push({
+        id: url,
+        title,
+        url,
+        number: parseFloat(numStr) || rows.length - i,
+        date: dateStr || undefined
+      })
     })
     return chapters
   }
@@ -366,12 +404,8 @@ export class MadaraSource implements ISourceAdapter {
     const $ = cheerio.load(html)
     const pages: string[] = []
     $('.page-break img, .reading-content img, .wp-manga-chapter-img img').each((_, el) => {
-      const src =
-        $(el).attr('src') ||
-        $(el).attr('data-src') ||
-        $(el).attr('data-lazy-src') ||
-        $(el).attr('data-cdn')
-      if (src && src.trim() && !src.includes('data:image')) pages.push(src.trim())
+      const src = this.extractImageUrl($(el))
+      if (src) pages.push(src)
     })
     return pages
   }

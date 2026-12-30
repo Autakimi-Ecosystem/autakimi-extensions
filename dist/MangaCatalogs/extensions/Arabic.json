@@ -265,7 +265,7 @@
     "name": "3asq",
     "pkg": "ma.autakimi.extension.ar.manga3asq",
     "lang": "ar",
-    "version": "0.0.2",
+    "version": "0.0.3",
     "status": "supported",
     "nsfw": 0,
     "baseClass": "Native",
